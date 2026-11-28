@@ -1,0 +1,163 @@
+export const portfolioData = {
+  personal: {
+    firstName: "Daniyal",
+    lastName: "Mustafa",
+    name: "Daniyal Mustafa",
+    title: "Front-End Web Designer & UI/UX Designer",
+    roles: ["CREATIVE DEVELOPER", "FULL STACK DEVELOPER", "UI UX DESIGNER"],
+    kicker: "HELLO — MY NAME IS DANIYAL_Mustafa — CREATIVE DEVELOPER|FULL STACK DEVELOPERUI |UX DESIGNER",
+    headlineLine1: "HI I'M",
+    headlineLine2: "DANIYAL",
+    subheadlineLines: [
+      "Building premium AI systems,",
+      "immersive interfaces,",
+      "and high-performance environments",
+      "that feel alive."
+    ],
+    email: "danyalr733@gmail.com",
+    phone: "+923467584980",
+    status: "Available for freelance & full-time opportunities",
+    avatar: "/images/avatar.svg",
+    workspaceHero: "/images/workspace-hero.svg",
+    resumeUrl: "/resume.pdf"
+  },
+
+  socials: [
+    { name: "Call Me", url: "tel:+923467584980", label: "+92 346 758 4980" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/daniyal-mustafa-519129403/", label: "linkedin.com/in/daniyalmustafa" },
+    { name: "GitHub", url: "https://github.com", label: "github.com/daniyalmustafa" }
+  ],
+
+  carouselImages: {
+    row1: [
+      "/images/project-01.svg",
+      "/images/project-02.svg",
+      "/images/project-03.svg",
+      "/images/project-04.svg",
+      "/images/workspace-hero.svg"
+    ],
+    row2: [
+      "/images/project-04.svg",
+      "/images/project-03.svg",
+      "/images/project-02.svg",
+      "/images/project-01.svg",
+      "/images/workspace-hero.svg"
+    ]
+  },
+
+  about: {
+    heading: "About Me",
+    paragraphs: [
+      "Hello, I'm Daniyal Mustafa — a Front-End Web Designer & UI/UX Designer. I craft modern, responsive, and visually engaging digital experiences that combine clean design with powerful functionality.",
+      "With a strong focus on user-centered design, performance, and seamless interactions, I build websites that not only look exceptional but also deliver intuitive navigation and meaningful results."
+    ],
+    stats: [
+      { number: "2+", label: "Experience" },
+      { number: "20+", label: "Projects" },
+      { number: "15+", label: "Happy Clients" }
+    ],
+    skillsPills: [
+      { name: "Figma", color: "#A259FF" },
+      { name: "React", color: "#61DBFB" },
+      { name: "JavaScript", color: "#F7DF1E" },
+      { name: "GSAP", color: "#88CE02" },
+      { name: "UI/UX", color: "#FFFFFF" }
+    ]
+  },
+
+  experience: [
+    {
+      year: "2026",
+      role: "AI Engineer & Full Stack Developer",
+      desc: "Built AI-powered applications, automation systems, and scalable backend services using React and FastAPI.",
+      stack: "React • FastAPI • AI APIs • GSAP"
+    },
+    {
+      year: "2025",
+      role: "UI/UX Designer & Frontend Developer",
+      desc: "Designed modern interfaces with focus on simplicity, usability and smooth user experience.",
+      stack: "Figma • UI/UX • Frontend • GSAP"
+    },
+    {
+      year: "2024",
+      role: "Freelance Developer",
+      desc: "Developed dashboards, landing pages and automation tools for clients.",
+      stack: "React • Node.js • MongoDB"
+    },
+    {
+      year: "MEDIA",
+      role: "Patrex Media",
+      desc: "Worked on creative digital branding, UI systems, motion design and web experiences.",
+      stack: "React • FastAPI • AI • GSAP"
+    }
+  ],
+
+  projects: [
+    {
+      id: "01",
+      title: "Novacart",
+      tagline: "01 // E-COMMERCE & WEBGL",
+      desc: "Modern e-commerce platform built for high conversion and smooth UX.",
+      image: "/images/project-01.svg",
+      tags: ["React", "Tailwind CSS", "GSAP", "Zustand", "Stripe API"],
+      features: [
+        "Interactive 3D product inspection and dynamic lighting",
+        "Optimistic UI checkout flow with real-time tax calculation",
+        "Sub-100ms page transitions with ScrollTrigger coordination",
+        "Fully responsive layout supporting touch and trackpad gestures"
+      ],
+      metrics: { "Conversion Boost": "+38%", "Load Time": "0.6s", "Lighthouse": "99/100" }
+    },
+    {
+      id: "02",
+      title: "Shree Ji",
+      tagline: "02 // BRAND IDENTITY & RETAIL",
+      desc: "Brand identity and digital experience for premium retail business.",
+      image: "/images/project-02.svg",
+      tags: ["Next.js", "FastAPI", "PyTorch", "GSAP", "Tailwind"],
+      features: [
+        "Real-time botanical classification pipeline with <12ms latency",
+        "Audio-reactive ambient visualizer synchronized with user scrolling",
+        "Parametric SVG nature visualizations rendered at 60 FPS",
+        "Comprehensive brand book & interactive design token repository"
+      ],
+      metrics: { "Classification Accuracy": "99.4%", "Samples Analyzed": "4.2M+", "Avg Session": "4m 12s" }
+    },
+    {
+      id: "03",
+      title: "Nova Studio",
+      tagline: "03 // EDITORIAL & MOTION",
+      desc: "Creative studio website with cinematic storytelling experience.",
+      image: "/images/project-03.svg",
+      tags: ["React", "GSAP ScrollTrigger", "Tailwind CSS", "Lenis", "Figma"],
+      features: [
+        "Dual-axis parallax gallery showcase with progressive image loading",
+        "Custom magnetic cursor interactions with context-aware previews",
+        "Fluid typography scaling seamlessly from 390px to 4K displays",
+        "Recipient of multiple international CSS and FWA web awards"
+      ],
+      metrics: { "Industry Awards": "3x FWA", "Scroll Completion": "89%", "Client Retention": "100%" }
+    },
+    {
+      id: "04",
+      title: "Genius",
+      tagline: "04 // AI REASONING & AUTOMATION",
+      desc: "AI system which understands your problem and provides solutions.",
+      image: "/images/project-04.svg",
+      tags: ["FastAPI", "React", "WebSockets", "Docker", "Tailwind CSS"],
+      features: [
+        "Low-latency streaming token inference with syntax highlighted diffs",
+        "Interactive agent node graph visualization with auto-layout",
+        "Sandboxed code execution environment with live console telemetry",
+        "Granular token cost tracking and latency telemetry instrumentation"
+      ],
+      metrics: { "Throughput": "100k tok/s", "Latency": "14ms", "System Uptime": "99.98%" }
+    }
+  ],
+
+  skills: [
+    "HTML", "CSS", "JavaScript", "React",
+    "GSAP", "Figma", "Node", "Next",
+    "Express", "EJS", "SQL", "Frontend"
+  ]
+};

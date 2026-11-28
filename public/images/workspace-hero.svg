@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0a102b"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    
+    <!-- Neon Accent Gradients -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0.95"/>
+    </linearGradient>
+    
+    <!-- Glow Filters -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <radialGradient id="radialAmbient" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="900" fill="url(#heroBg)"/>
+  <rect width="1600" height="900" fill="url(#radialAmbient)"/>
+
+  <!-- Matrix Grid -->
+  <g opacity="0.1" stroke="#38bdf8" stroke-width="1">
+    <pattern id="gridPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none"/>
+    </pattern>
+    <rect width="1600" height="900" fill="url(#gridPattern)"/>
+  </g>
+
+  <!-- Showcase UI Collage Header -->
+  <g transform="translate(60, 40)">
+    <!-- Top Bar Controls -->
+    <rect width="1480" height="48" rx="12" fill="#0f172a" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <circle cx="28" cy="24" r="6" fill="#ef4444"/>
+    <circle cx="48" cy="24" r="6" fill="#f59e0b"/>
+    <circle cx="68" cy="24" r="6" fill="#10b981"/>
+    <rect x="520" y="12" width="440" height="24" rx="6" fill="#1e293b"/>
+    <text x="740" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94a3b8">daniyal-mustafa.dev/production-environment</text>
+    <circle cx="1440" cy="24" r="5" fill="#38bdf8" filter="url(#glowCyan)"/>
+  </g>
+
+  <!-- MULTI-SCREEN COLLAGE (Exact match to reference screenshots) -->
+  
+  <!-- Card 1: Creative Studio / 3D Experience (Top Left) -->
+  <g transform="translate(60, 110)">
+    <rect width="470" height="340" rx="16" fill="url(#cardBg)" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="430" height="200" rx="10" fill="#0f172a"/>
+    <!-- Mock graphic -->
+    <circle cx="235" cy="120" r="60" fill="none" stroke="url(#cyanGrad)" stroke-width="3"/>
+    <circle cx="235" cy="120" r="40" fill="none" stroke="url(#purpleGrad)" stroke-width="2" stroke-dasharray="8 4"/>
+    <polygon points="235,90 260,135 210,135" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <text x="235" y="170" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#e2e8f0" letter-spacing="1">SYNAPSE 3D WEBGL</text>
+    <rect x="20" y="240" width="180" height="14" rx="4" fill="#38bdf8" opacity="0.8"/>
+    <rect x="20" y="265" width="280" height="10" rx="4" fill="#475569" opacity="0.6"/>
+    <rect x="20" y="285" width="220" height="10" rx="4" fill="#475569" opacity="0.4"/>
+    <rect x="360" y="270" width="90" height="28" rx="6" fill="#0284c7"/>
+    <text x="405" y="288" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#ffffff">PREVIEW</text>
+  </g>
+
+  <!-- Card 2: AI Generative Terminal / Problem Solving Engine (Top Center) -->
+  <g transform="translate(565, 110)">
+    <rect width="470" height="340" rx="16" fill="url(#cardBg)" stroke="rgba(168, 85, 247, 0.35)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="430" height="200" rx="10" fill="#030712"/>
+    <!-- Terminal text -->
+    <text x="40" y="55" font-family="'JetBrains Mono', monospace" font-size="12" fill="#a855f7">✦ SENTINEL_AI :: AGENT CLUSTER ACTIVE</text>
+    <text x="40" y="80" font-family="'JetBrains Mono', monospace" font-size="11" fill="#64748b">> initializing neural pipelines...</text>
+    <text x="40" y="105" font-family="'JetBrains Mono', monospace" font-size="11" fill="#38bdf8">> fast_api context loaded: 200 OK (8ms)</text>
+    <text x="40" y="130" font-family="'JetBrains Mono', monospace" font-size="11" fill="#10b981">> ScrollTrigger GPU accelerations [SYNCED]</text>
+    <path d="M 40 160 Q 150 140 250 170 T 420 150" fill="none" stroke="url(#purpleGrad)" stroke-width="2.5"/>
+    <circle cx="250" cy="170" r="4" fill="#a855f7" filter="url(#glowCyan)"/>
+    <rect x="20" y="240" width="220" height="14" rx="4" fill="#c084fc" opacity="0.8"/>
+    <rect x="20" y="265" width="310" height="10" rx="4" fill="#475569" opacity="0.6"/>
+    <rect x="20" y="285" width="190" height="10" rx="4" fill="#475569" opacity="0.4"/>
+    <rect x="360" y="270" width="90" height="28" rx="6" fill="#7c3aed"/>
+    <text x="405" y="288" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#ffffff">RUNNING</text>
+  </g>
+
+  <!-- Card 3: High-Fashion Luxury Editorial (Top Right) -->
+  <g transform="translate(1070, 110)">
+    <rect width="470" height="340" rx="16" fill="url(#cardBg)" stroke="rgba(244, 114, 182, 0.3)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="430" height="200" rx="10" fill="#18181b"/>
+    <!-- Stylish editorial layout -->
+    <rect x="240" y="30" width="190" height="180" rx="8" fill="#27272a"/>
+    <circle cx="335" cy="90" r="35" fill="#f43f5e" opacity="0.8"/>
+    <text x="40" y="70" font-family="'Syne', sans-serif" font-size="28" font-weight="800" fill="#ffffff" letter-spacing="-1">NYKAA</text>
+    <text x="40" y="100" font-family="'Syne', sans-serif" font-size="16" font-weight="600" fill="#f472b6">STUDIO EDIT</text>
+    <rect x="40" y="130" width="120" height="8" rx="4" fill="#71717a"/>
+    <rect x="40" y="145" width="90" height="8" rx="4" fill="#52525b"/>
+    <rect x="20" y="240" width="160" height="14" rx="4" fill="#f472b6" opacity="0.8"/>
+    <rect x="20" y="265" width="260" height="10" rx="4" fill="#475569" opacity="0.6"/>
+    <rect x="20" y="285" width="200" height="10" rx="4" fill="#475569" opacity="0.4"/>
+    <rect x="360" y="270" width="90" height="28" rx="6" fill="#e11d48"/>
+    <text x="405" y="288" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#ffffff">FEATURED</text>
+  </g>
+
+  <!-- Row 2: Lower UI Showcase Strips & Metrics -->
+  <!-- Card 4: Modern Fintech / Crypto Asset Graph (Bottom Left) -->
+  <g transform="translate(60, 480)">
+    <rect width="470" height="360" rx="16" fill="url(#cardBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="430" height="230" rx="10" fill="#090d1a"/>
+    <!-- Analytics Curve -->
+    <path d="M 40 200 L 100 170 L 160 190 L 220 130 L 280 145 L 340 85 L 420 70" fill="none" stroke="#22d3ee" stroke-width="3"/>
+    <path d="M 40 200 L 100 170 L 160 190 L 220 130 L 280 145 L 340 85 L 420 70 L 420 230 L 40 230 Z" fill="url(#cyanGrad)" opacity="0.12"/>
+    <text x="40" y="60" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="#ffffff">$2,840,190.00</text>
+    <text x="40" y="85" font-family="'Space Grotesk', sans-serif" font-size="12" fill="#10b981">▲ +34.8% Real-Time Velocity</text>
+    <rect x="20" y="275" width="220" height="14" rx="4" fill="#38bdf8" opacity="0.8"/>
+    <rect x="20" y="300" width="310" height="10" rx="4" fill="#475569" opacity="0.6"/>
+  </g>
+
+  <!-- Card 5: Flora AI Environmental Studio (Bottom Center) -->
+  <g transform="translate(565, 480)">
+    <rect width="470" height="360" rx="16" fill="url(#cardBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="430" height="230" rx="10" fill="#04121b"/>
+    <!-- Mountain / Aurora Graphic -->
+    <path d="M 20 200 Q 120 100 240 180 T 450 120 L 450 250 L 20 250 Z" fill="#0e3a47" opacity="0.7"/>
+    <path d="M 20 220 Q 180 140 300 200 T 450 170 L 450 250 L 20 250 Z" fill="#065f46" opacity="0.8"/>
+    <text x="40" y="70" font-family="'Syne', sans-serif" font-size="24" font-weight="800" fill="#ffffff">FLORA AI</text>
+    <text x="40" y="95" font-family="'Space Grotesk', sans-serif" font-size="12" fill="#34d399">Neural Ecosystem Simulator</text>
+    <rect x="20" y="275" width="200" height="14" rx="4" fill="#10b981" opacity="0.8"/>
+    <rect x="20" y="300" width="290" height="10" rx="4" fill="#475569" opacity="0.6"/>
+  </g>
+
+  <!-- Card 6: Interactive Design System Components (Bottom Right) -->
+  <g transform="translate(1070, 480)">
+    <rect width="470" height="360" rx="16" fill="url(#cardBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+    <rect x="20" y="20" width="430" height="230" rx="10" fill="#0f172a"/>
+    <!-- Component buttons, switches, sliders -->
+    <rect x="40" y="50" width="130" height="36" rx="18" fill="url(#cyanGrad)"/>
+    <text x="105" y="73" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#030712">ACTION</text>
+    <rect x="190" y="50" width="130" height="36" rx="18" fill="none" stroke="#6366f1" stroke-width="2"/>
+    <text x="255" y="73" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#818cf8">OUTLINE</text>
+    <!-- Switch -->
+    <rect x="40" y="110" width="60" height="30" rx="15" fill="#38bdf8"/>
+    <circle cx="85" cy="125" r="11" fill="#ffffff"/>
+    <!-- Slider -->
+    <rect x="130" y="122" width="280" height="6" rx="3" fill="#334155"/>
+    <rect x="130" y="122" width="180" height="6" rx="3" fill="#a855f7"/>
+    <circle cx="310" cy="125" r="9" fill="#c084fc"/>
+    <rect x="20" y="275" width="240" height="14" rx="4" fill="#818cf8" opacity="0.8"/>
+    <rect x="20" y="300" width="300" height="10" rx="4" fill="#475569" opacity="0.6"/>
+  </g>
+</svg>
