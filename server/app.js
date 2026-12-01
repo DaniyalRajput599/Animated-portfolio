@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDirectory = path.join(projectRoot, 'dist');
 const indexFile = path.join(distDirectory, 'index.html');
+const deploymentBasePath = '/Animated-portfolio';
 const avatarFile = path.join(projectRoot, 'public', 'images', 'avatar.svg');
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const fallbackMessage = 'Message could not be sent. Please email me directly instead.';
@@ -150,6 +151,7 @@ export function createApp({ env = process.env, resendFetch = fetch } = {}) {
   });
 
   if (existsSync(indexFile)) {
+    app.use(deploymentBasePath, express.static(distDirectory));
     app.use(express.static(distDirectory));
     app.get(/.*/, (_req, res, next) => {
       res.sendFile(indexFile, (error) => {

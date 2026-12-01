@@ -43,6 +43,13 @@ test('health endpoint reports the server is ready', async () => {
   assert.deepEqual(await response.json(), { status: 'ok' });
 });
 
+test('built portfolio assets are served from the configured deployment base path', async () => {
+  const response = await fetch(`${baseUrl}/Animated-portfolio/images/avatar.svg`);
+
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /image\/svg\+xml/);
+});
+
 test('valid contact form sends a message through Resend', async () => {
   const response = await fetch(`${baseUrl}/api/contact`, {
     method: 'POST',
