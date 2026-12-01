@@ -1,3 +1,5 @@
+const imagePath = (filename) => `${import.meta.env.BASE_URL}images/${filename}`;
+
 export const portfolioData = {
   personal: {
     firstName: "Daniyal",
@@ -17,10 +19,10 @@ export const portfolioData = {
     email: "danyalr733@gmail.com",
     phone: "+923467584980",
     status: "Available for freelance & full-time opportunities",
-    avatar: "/images/avatar.svg",
-    poster: "/images/daniyal-portfolio-poster.png",
-    backPoster: "/images/daniyal-gct-bhakkar-card.png",
-    workspaceHero: "/images/workspace-hero.svg",
+    avatar: imagePath("avatar.svg"),
+    poster: imagePath("daniyal-portfolio-poster.png"),
+    backPoster: imagePath("daniyal-gct-bhakkar-card.png"),
+    workspaceHero: imagePath("workspace-hero.svg"),
     resumeUrl: "/resume.pdf"
   },
 
@@ -32,18 +34,18 @@ export const portfolioData = {
 
   carouselImages: {
     row1: [
-      "/images/project-01.svg",
-      "/images/project-02.svg",
-      "/images/project-03.svg",
-      "/images/project-04.svg",
-      "/images/workspace-hero.svg"
+      imagePath("project-01.svg"),
+      imagePath("project-02.svg"),
+      imagePath("project-03.svg"),
+      imagePath("project-04.svg"),
+      imagePath("workspace-hero.svg")
     ],
     row2: [
-      "/images/project-04.svg",
-      "/images/project-03.svg",
-      "/images/project-02.svg",
-      "/images/project-01.svg",
-      "/images/workspace-hero.svg"
+      imagePath("project-04.svg"),
+      imagePath("project-03.svg"),
+      imagePath("project-02.svg"),
+      imagePath("project-01.svg"),
+      imagePath("workspace-hero.svg")
     ]
   },
 
@@ -100,7 +102,7 @@ export const portfolioData = {
       title: "Novacart",
       tagline: "01 // E-COMMERCE & WEBGL",
       desc: "Modern e-commerce platform built for high conversion and smooth UX.",
-      image: "/images/project-01.svg",
+      image: imagePath("project-01.svg"),
       tags: ["React", "Tailwind CSS", "GSAP", "Zustand", "Stripe API"],
       features: [
         "Interactive 3D product inspection and dynamic lighting",
@@ -115,7 +117,7 @@ export const portfolioData = {
       title: "Shree Ji",
       tagline: "02 // BRAND IDENTITY & RETAIL",
       desc: "Brand identity and digital experience for premium retail business.",
-      image: "/images/project-02.svg",
+      image: imagePath("project-02.svg"),
       tags: ["Next.js", "FastAPI", "PyTorch", "GSAP", "Tailwind"],
       features: [
         "Real-time botanical classification pipeline with <12ms latency",
@@ -130,7 +132,7 @@ export const portfolioData = {
       title: "Nova Studio",
       tagline: "03 // EDITORIAL & MOTION",
       desc: "Creative studio website with cinematic storytelling experience.",
-      image: "/images/project-03.svg",
+      image: imagePath("project-03.svg"),
       tags: ["React", "GSAP ScrollTrigger", "Tailwind CSS", "Lenis", "Figma"],
       features: [
         "Dual-axis parallax gallery showcase with progressive image loading",
@@ -145,7 +147,7 @@ export const portfolioData = {
       title: "Genius",
       tagline: "04 // AI REASONING & AUTOMATION",
       desc: "AI system which understands your problem and provides solutions.",
-      image: "/images/project-04.svg",
+      image: imagePath("project-04.svg"),
       tags: ["FastAPI", "React", "WebSockets", "Docker", "Tailwind CSS"],
       features: [
         "Low-latency streaming token inference with syntax highlighted diffs",
