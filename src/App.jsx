@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
-import HeroMarquee from './components/HeroMarquee';
 import Hero from './components/Hero';
 import ShowcaseCarousel from './components/ShowcaseCarousel';
 import About from './components/About';
@@ -36,10 +35,7 @@ export default function App() {
       {/* Floating Pill Glass Navbar */}
       <Navbar />
 
-      {/* Scroll-driven specialty marquee */}
-      <HeroMarquee />
-
-      {/* Intro and interactive workspace */}
+      {/* Intro and hanging workspace card */}
       <Hero />
 
       {/* Featured project gallery */}

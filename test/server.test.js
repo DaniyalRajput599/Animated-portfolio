@@ -53,9 +53,14 @@ test('valid contact form sends a message through Resend', async () => {
   assert.equal(response.status, 201);
   assert.deepEqual(await response.json(), { message: 'Your message has been sent. Thank you!' });
   assert.equal(sentEmail.headers.Authorization, 'Bearer test-key');
+  assert.equal(sentEmail.body.from, 'Daniyal Portfolio <hello@example.com>');
   assert.equal(sentEmail.body.to[0], 'owner@example.com');
   assert.equal(sentEmail.body.reply_to, validSubmission.email);
   assert.match(sentEmail.body.text, /I would like to discuss a project/);
+  assert.match(sentEmail.body.html, /cid:daniyal-portfolio-avatar/);
+  assert.match(sentEmail.body.html, /Taylor Example/);
+  assert.equal(sentEmail.body.attachments[0].content_id, 'daniyal-portfolio-avatar');
+  assert.equal(sentEmail.body.attachments[0].content_type, 'image/svg+xml');
 });
 
 test('invalid submissions are rejected without contacting Resend', async () => {
@@ -67,6 +72,22 @@ test('invalid submissions are rejected without contacting Resend', async () => {
 
   assert.equal(response.status, 400);
   assert.equal(sentEmail, null);
+});
+
+test('contact details are escaped in the HTML email', async () => {
+  const response = await fetch(`${baseUrl}/api/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: '<b>Taylor</b>',
+      email: 'taylor@example.com',
+      message: '<script>alert(1)</script>'
+    })
+  });
+
+  assert.equal(response.status, 201);
+  assert.match(sentEmail.body.html, /&lt;b&gt;Taylor&lt;\/b&gt;/);
+  assert.match(sentEmail.body.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
 });
 
 test('unconfigured email credentials return a clear service error', async () => {

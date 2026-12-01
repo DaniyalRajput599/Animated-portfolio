@@ -18,6 +18,8 @@ export const portfolioData = {
     phone: "+923467584980",
     status: "Available for freelance & full-time opportunities",
     avatar: "/images/avatar.svg",
+    poster: "/images/daniyal-portfolio-poster.png",
+    backPoster: "/images/daniyal-gct-bhakkar-card.png",
     workspaceHero: "/images/workspace-hero.svg",
     resumeUrl: "/resume.pdf"
   },

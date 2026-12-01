@@ -1,14 +1,30 @@
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDirectory = path.join(projectRoot, 'dist');
 const indexFile = path.join(distDirectory, 'index.html');
+const avatarFile = path.join(projectRoot, 'public', 'images', 'avatar.svg');
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const fallbackMessage = 'Message could not be sent. Please email me directly instead.';
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+function formatSender(from) {
+  const address = from.match(/<([^<>]+)>/)?.[1] || from;
+  return `Daniyal Portfolio <${address.trim()}>`;
+}
 
 function validateSubmission(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -90,11 +106,29 @@ export function createApp({ env = process.env, resendFetch = fetch } = {}) {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            from: CONTACT_FROM,
+            from: formatSender(CONTACT_FROM),
             to: [CONTACT_TO],
             reply_to: submission.email,
             subject: `Portfolio message from ${submission.name}`,
-            text: `Name: ${submission.name}\nEmail: ${submission.email}\n\n${submission.message}`
+            text: `Name: ${submission.name}\nEmail: ${submission.email}\n\n${submission.message}`,
+            html: `
+              <div style="font-family:Arial,sans-serif;color:#172033;line-height:1.6">
+                <img src="cid:daniyal-portfolio-avatar" alt="Daniyal Portfolio" width="88" height="88" style="border-radius:50%;object-fit:cover">
+                <h2>New portfolio message</h2>
+                <p><strong>Name:</strong> ${escapeHtml(submission.name)}</p>
+                <p><strong>Email:</strong> ${escapeHtml(submission.email)}</p>
+                <p><strong>Message:</strong></p>
+                <p style="white-space:pre-wrap">${escapeHtml(submission.message)}</p>
+              </div>
+            `,
+            attachments: [
+              {
+                filename: 'daniyal-portfolio-avatar.svg',
+                content: readFileSync(avatarFile).toString('base64'),
+                content_id: 'daniyal-portfolio-avatar',
+                content_type: 'image/svg+xml'
+              }
+            ]
           })
         });
 
