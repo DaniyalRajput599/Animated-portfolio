@@ -3,21 +3,23 @@ import { portfolioData } from '../data/portfolioData';
 import { FileDown, Mail } from 'lucide-react';
 import gsap from 'gsap';
 
-const cardTop = 108;
+const cardTop = 76;
+const initialDropY = -160;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export default function Hero() {
   const sectionRef = useRef(null);
   const lanyardStageRef = useRef(null);
   const cardRef = useRef(null);
+  const cardEntranceRef = useRef(null);
   const dragStartRef = useRef(null);
   const dragTargetRef = useRef({ x: 0, y: 0 });
   const dragFrameRef = useRef(null);
   const pointerMovedRef = useRef(false);
-  const cardPositionRef = useRef({ x: 0, y: 0 });
+  const cardPositionRef = useRef({ x: 0, y: initialDropY });
   const velocityRef = useRef({ x: 0, y: 0 });
   const springFrameRef = useRef(null);
-  const [cardPosition, setCardPosition] = useState({ x: 0, y: 0 });
+  const [cardPosition, setCardPosition] = useState({ x: 0, y: initialDropY });
   const [lanyardGeometry, setLanyardGeometry] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isSpringing, setIsSpringing] = useState(false);
@@ -58,11 +60,15 @@ export default function Hero() {
     const card = cardRef.current;
     if (!section || !stage || !card) return undefined;
 
+    const initialPosition = { x: Math.min(36, stage.clientWidth * 0.08), y: initialDropY };
+    cardPositionRef.current = initialPosition;
+    setCardPosition(initialPosition);
+
     const observer = new ResizeObserver(() => updateLanyardGeometry());
     observer.observe(section);
     observer.observe(stage);
     observer.observe(card);
-    updateLanyardGeometry();
+    updateLanyardGeometry(initialPosition);
 
     return () => observer.disconnect();
   }, []);
@@ -91,7 +97,13 @@ export default function Hero() {
         }, '-=0.35')
         .fromTo('.action-btn', { y: 16, opacity: 0 }, {
           y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: 'power3.out'
-        }, '-=0.3');
+        }, '-=0.3')
+        .fromTo(cardEntranceRef.current, { rotation: -14 }, {
+          rotation: 0,
+          duration: 2.4,
+          ease: 'elastic.out(1, 0.55)'
+        }, 2.55)
+        .call(animateCardReturn, [], 2.55);
     }, sectionRef);
 
     return () => ctx.revert();
@@ -330,12 +342,12 @@ export default function Hero() {
               <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#020617" floodOpacity="0.85" />
             </filter>
           </defs>
-          <path id="lanyard-ribbon" d={lanyardPath} fill="none" stroke="#020617" strokeWidth="18" strokeLinecap="round" filter="url(#lanyard-shadow)" />
-          <path d={lanyardPath} fill="none" stroke="url(#lanyard-gradient)" strokeWidth="12" strokeLinecap="round" />
-          <path d={lanyardPath} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.25" strokeLinecap="round" />
-          <path d={lanyardPath} fill="none" stroke="#020617" strokeOpacity="0.72" strokeWidth="1.5" strokeDasharray="1.5 3" strokeLinecap="round" />
-          <text fill="rgba(226,232,240,0.78)" fontFamily="monospace" fontSize="7" fontWeight="700" letterSpacing="1.2">
-            <textPath href="#lanyard-ribbon" startOffset="22%">DANIYAL MUSTAFA • PORTFOLIO •</textPath>
+          <path id="lanyard-ribbon" d={lanyardPath} fill="none" stroke="#020617" strokeWidth="21" strokeLinecap="round" filter="url(#lanyard-shadow)" />
+          <path d={lanyardPath} fill="none" stroke="url(#lanyard-gradient)" strokeWidth="15" strokeLinecap="round" />
+          <path d={lanyardPath} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" strokeLinecap="round" />
+          <path d={lanyardPath} fill="none" stroke="#020617" strokeOpacity="0.72" strokeWidth="1.8" strokeDasharray="1.5 3" strokeLinecap="round" />
+          <text fill="#f8fafc" stroke="#0f172a" strokeOpacity="0.85" strokeWidth="2.2" paintOrder="stroke" fontFamily="monospace" fontSize="8" fontWeight="900" letterSpacing="0.6">
+            <textPath href="#lanyard-ribbon" startOffset="2%" textLength="105" lengthAdjust="spacingAndGlyphs">DANIYAL MUSTAFA</textPath>
           </text>
           <circle cx={lanyardGeometry.anchorX} cy={lanyardGeometry.anchorY} r="7" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2" />
         </svg>
@@ -406,7 +418,7 @@ export default function Hero() {
               onBlur={() => {
                 if (isDragging) handlePointerUp();
               }}
-              className="absolute left-1/2 z-20 aspect-[768/1132] w-[min(100%,300px)] touch-none rounded-[1.25rem] border-2 border-[#f5ead5]/80 bg-[#0b1628] p-0 text-left shadow-[0_35px_90px_rgba(0,0,0,0.7),0_0_45px_rgba(56,189,248,0.12)] outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="absolute left-1/2 z-20 aspect-[768/1132] w-[min(100%,300px)] touch-none rounded-[1.25rem] bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               style={{
                 top: `${cardTop}px`,
                 transform: `translate3d(calc(-50% + ${cardPosition.x}px), ${cardPosition.y}px, 0) rotate(${cardRotation}deg)`,
@@ -423,32 +435,47 @@ export default function Hero() {
               </span>
 
               <span
-                className="relative block h-full w-full"
+                ref={cardEntranceRef}
+                className="absolute inset-0 block"
                 style={{
-                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  transformStyle: 'preserve-3d',
-                  transition: 'transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1)'
+                  transformOrigin: '50% 0%',
+                  transformStyle: 'preserve-3d'
                 }}
               >
-                <span style={faceStyle}>
-                  <img
-                    src={portfolioData.personal.poster}
-                    alt="Daniyal Mustafa full stack developer portfolio poster"
-                    draggable="false"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-
                 <span
-                  className="bg-[#f5ead5]"
-                  style={{ ...faceStyle, transform: 'rotateY(180deg)' }}
+                  className="relative block h-full w-full"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    border: '2px solid rgba(245,234,213,0.8)',
+                    borderRadius: '1.25rem',
+                    backgroundColor: '#0b1628',
+                    boxShadow: '0 35px 90px rgba(0,0,0,0.7), 0 0 45px rgba(56,189,248,0.12)',
+                    transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                    transformStyle: 'preserve-3d',
+                    transition: 'transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1)'
+                  }}
                 >
-                  <img
-                    src={portfolioData.personal.backPoster}
-                    alt="Daniyal Rajput's GCT Bhakkar WhatsApp QR card"
-                    draggable="false"
-                    className="h-full w-full object-cover"
-                  />
+                  <span style={faceStyle}>
+                    <img
+                      src={portfolioData.personal.poster}
+                      alt="Daniyal Mustafa full stack developer portfolio poster"
+                      draggable="false"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+
+                  <span
+                    className="bg-[#f5ead5]"
+                    style={{ ...faceStyle, transform: 'rotateY(180deg)' }}
+                  >
+                    <img
+                      src={portfolioData.personal.backPoster}
+                      alt="Daniyal Rajput's GCT Bhakkar WhatsApp QR card"
+                      draggable="false"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
                 </span>
               </span>
             </button>

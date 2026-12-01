@@ -2,6 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { Menu, X, ArrowUpRight, FileDown } from 'lucide-react';
 
+const logoUrl = `${import.meta.env.BASE_URL}images/crowned-rd-shield-monogram.png`;
+const logoStyle = {
+  filter: 'invert(1)',
+  mixBlendMode: 'screen'
+};
+
 const navigation = [
   { id: 'services', label: 'Home' },
   { id: 'about', label: 'About' },
@@ -73,11 +79,9 @@ export default function Navbar() {
             onClick={() => handleNavigation('services')}
             className="flex min-w-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-3"
           >
-            <img
-              src={portfolioData.personal.avatar}
-              alt={`${portfolioData.personal.name} avatar`}
-              className="h-9 w-9 rounded-full border border-cyan-300/40 object-cover"
-            />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan-300/30 bg-[#0b1830]">
+              <img src={logoUrl} alt={`${portfolioData.personal.name} logo`} style={logoStyle} className="h-full w-full object-contain" />
+            </span>
             <span className="truncate text-sm font-bold tracking-wide text-white">
               {portfolioData.personal.firstName} {portfolioData.personal.lastName}
             </span>
@@ -99,6 +103,15 @@ export default function Navbar() {
           aria-label="Main navigation"
           className="liquid-glass-surface mx-auto hidden w-fit items-center gap-1 rounded-full p-1.5 md:flex"
         >
+          <a
+            href="#services"
+            onClick={() => handleNavigation('services')}
+            aria-label={`${portfolioData.personal.name} home`}
+            className="mr-1 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan-300/30 bg-[#0b1830] p-1 transition hover:scale-105"
+          >
+            <img src={logoUrl} alt="" style={logoStyle} className="h-full w-full object-contain" />
+          </a>
+          <span aria-hidden="true" className="mr-1 h-6 w-px bg-white/15" />
           {renderLinks()}
         </nav>
 
