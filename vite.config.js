@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/Animated-portfolio/',
+  base: process.env.GITHUB_PAGES === 'true' ? '/Animated-portfolio/' : '/',
   plugins: [react()],
   server: {
     port: 3000,

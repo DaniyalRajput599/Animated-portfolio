@@ -27,6 +27,11 @@ export default function Footer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
+
+      if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+        throw new Error('The contact service is unavailable. Please email me directly.');
+      }
+
       const result = await response.json();
 
       if (!response.ok) {
