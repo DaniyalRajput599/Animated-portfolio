@@ -28,7 +28,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#01010D] text-white min-h-screen relative overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="bg-[#01010D] text-white min-h-screen relative overflow-x-clip selection:bg-cyan-500/30 selection:text-cyan-200">
       {/* Preloader Welcome Animation */}
       <Preloader />
 
