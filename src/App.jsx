@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Footer from './components/Footer';
+import PortfolioFooter from './components/PortfolioFooter';
 import ProjectModal from './components/ProjectModal';
 import { portfolioData } from './data/portfolioData';
 import gsap from 'gsap';
@@ -55,6 +56,9 @@ export default function App() {
 
       {/* 8. Floating Obsidian Footer on Off-White Canvas */}
       <Footer />
+
+      {/* Portfolio footer */}
+      <PortfolioFooter />
 
       {/* Interactive Project Detail Modal */}
       {modalProject && (
