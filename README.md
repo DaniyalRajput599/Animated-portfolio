@@ -101,3 +101,7 @@ vite.config.js        Vite configuration and local API proxy
 ## Deployment
 
 Use the [deployment guide](./DEPLOYMENT.md) when the portfolio is ready to go live on Vercel. It covers importing the repository, setting the Resend environment variables, deploying, and testing the contact API.
+
+## Documentation
+
+Detailed guides for the [design strategy](./docs/design-strategy.md), [architecture](./docs/architecture.md), [content and assets](./docs/content-and-assets.md), [animations and accessibility](./docs/animations-and-accessibility.md), [contact API](./docs/contact-api.md), and [development and testing](./docs/development-and-testing.md) are collected in the [documentation index](./docs/README.md).
