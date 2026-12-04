@@ -352,6 +352,7 @@
   min-height: 2.5rem;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   padding: 0 1rem;
   border: 1px solid #1e293b;
   border-radius: 999px;
@@ -362,6 +363,70 @@
   white-space: nowrap;
 }
 
+.skills-marquee-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.skills-marquee-glass .skills-icon-python path:first-child {
+  fill: #3776ab;
+}
+
+.skills-marquee-glass .skills-icon-python path:nth-child(2) {
+  fill: #ffd43b;
+}
+
+.skills-marquee-icon--mono,
+.skills-marquee-icon--mono * {
+  color: #01010d !important;
+  fill: #01010d !important;
+  stroke: #01010d !important;
+}
+
+.skills-marquee-icon--mono .skills-icon-cutout,
+.skills-marquee-icon--mono .skills-icon-number,
+.skills-marquee-icon--mono .skills-icon-js,
+.skills-marquee-icon--mono .skills-icon-ts,
+.skills-marquee-icon--mono .skills-icon-ejs {
+  fill: #38bdf8 !important;
+}
+
+.skills-marquee-icon--mono .skills-marquee-mark-bg {
+  fill: #01010d !important;
+}
+
+.skills-marquee-icon--mono .skills-marquee-mark-glyph {
+  fill: #38bdf8 !important;
+}
+
+.skills-marquee-icon--mono.skills-icon-next circle,
+.skills-marquee-icon--mono.skills-icon-github circle,
+.skills-marquee-icon--mono.skills-icon-fastapi circle,
+.skills-marquee-icon--mono.skills-icon-ejs path,
+.skills-marquee-icon--mono.skills-icon-javascript rect,
+.skills-marquee-icon--mono.skills-icon-typescript rect {
+  fill: #01010d !important;
+}
+
+.skills-marquee-icon--mono.skills-icon-next path,
+.skills-marquee-icon--mono.skills-icon-github path,
+.skills-marquee-icon--mono.skills-icon-fastapi path,
+.skills-marquee-icon--mono.skills-icon-git path:not(:first-child),
+.skills-marquee-icon--mono.skills-icon-git circle {
+  fill: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+
+.skills-marquee-icon--mono.skills-icon-git path:first-child {
+  fill: #01010d !important;
+}
+
+.skills-marquee-icon--mono.skills-icon-ejs text {
+  fill: #38bdf8 !important;
+}
+
 .skills-marquee-cyan .skills-marquee-chip {
   border-color: #38bdf8;
   background: #38bdf8;
@@ -370,6 +435,54 @@
 
 .skills-marquees:hover .skills-marquee-track {
   animation-play-state: paused;
+}
+
+.skills-cursor {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.skills-cursor.is-visible {
+  opacity: 1;
+}
+
+.skills-cursor-disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #f8fafc;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skills-cursor--tile .skills-cursor-disc {
+  border-color: #fff;
+  background: #fff;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%) scale(2);
+}
+
+.skills-cursor--marquee .skills-cursor-disc {
+  border-color: #38bdf8;
+  background: #38bdf8;
+  mix-blend-mode: normal;
+  transform: translate(-50%, -50%) scale(1.333333);
 }
 
 @keyframes skills-marquee-left {
@@ -450,5 +563,15 @@
   .skills-tool {
     opacity: 1;
     transform: none;
+  }
+
+  .skills-cursor {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .skills-cursor {
+    display: none;
   }
 }

@@ -61,13 +61,40 @@ const skillGroups = [
 
 const allTools = skillGroups.flatMap((group) => group.tools);
 
-function ToolIcon({ type }) {
+function ToolIcon({ type, className = 'skills-tool-icon', style }) {
   const shared = {
     'aria-hidden': true,
-    className: `skills-tool-icon skills-icon-${type}`,
+    className: `${className} skills-icon-${type}`,
     viewBox: '0 0 32 32',
-    focusable: false
+    focusable: false,
+    style
   };
+
+  if (className.startsWith('skills-marquee-icon') && type === 'javascript') {
+    return (
+      <svg {...shared}>
+        <rect className="skills-marquee-mark-bg" x="2" y="2" width="28" height="28" rx="2" fill="#F7DF1E" />
+        <path
+          className="skills-marquee-mark-glyph"
+          fill="#01010D"
+          d="M12 8h4v11.2c0 3.2-1.5 4.9-4.5 4.9-1.9 0-3.4-.6-4.6-1.8l2-2.5c.7.7 1.4 1 2.2 1 .7 0 1-.4 1-1.5V8Zm8.2 1.1c1-.8 2.3-1.2 3.9-1.2 1.8 0 3.3.5 4.5 1.4l-1.8 2.4c-.8-.6-1.7-.9-2.6-.9-.9 0-1.4.3-1.4.8 0 .4.3.6 1.1.9l1.7.6c2.3.8 3.4 2.1 3.4 4 0 2.7-2 4.2-5.2 4.2-2 0-3.8-.6-5.1-1.8l1.9-2.4c.9.8 1.9 1.2 3 1.2.9 0 1.4-.3 1.4-.8 0-.4-.3-.6-1.2-.9l-1.7-.6c-2.3-.8-3.4-2.1-3.4-4.1 0-1.2.6-2.2 1.5-2.8Z"
+        />
+      </svg>
+    );
+  }
+
+  if (className.startsWith('skills-marquee-icon') && type === 'typescript') {
+    return (
+      <svg {...shared}>
+        <rect className="skills-marquee-mark-bg" x="2" y="2" width="28" height="28" rx="2" fill="#3178C6" />
+        <path
+          className="skills-marquee-mark-glyph"
+          fill="#fff"
+          d="M6 9h12v3.4h-4V23h-3.8V12.4H6V9Zm15.4 1c.9-.5 2-.8 3.4-.8 1.6 0 2.9.4 4 1.2l-1.6 2.2c-.7-.5-1.4-.7-2.3-.7-.7 0-1.1.2-1.1.6 0 .3.3.5 1 .7l1.5.5c2 .7 3 1.8 3 3.5 0 2.3-1.8 3.7-4.5 3.7-1.8 0-3.3-.5-4.5-1.5l1.7-2.2c.8.7 1.6 1 2.6 1 .7 0 1.1-.2 1.1-.6 0-.3-.3-.5-1-.7l-1.5-.5c-2-.7-3-1.8-3-3.5 0-1.2.5-2.1 1.2-2.7Z"
+        />
+      </svg>
+    );
+  }
 
   switch (type) {
     case 'html':
@@ -252,6 +279,18 @@ function SkillsMarquee({ variant, trackRef }) {
           >
             {allTools.map((tool, index) => (
               <span className="skills-marquee-chip" key={`${copy}-${tool.name}-${index}`}>
+                <ToolIcon
+                  type={tool.icon}
+                  className={`skills-marquee-icon${variant === 'cyan' ? ' skills-marquee-icon--mono' : ''}`}
+                  style={{
+                    '--tool-brand': tool.brand,
+                    color: variant === 'cyan'
+                      ? '#01010D'
+                      : ['next', 'express', 'github', 'vercel'].includes(tool.icon)
+                        ? '#F8FAFC'
+                        : tool.brand
+                  }}
+                />
                 {tool.name}
               </span>
             ))}
@@ -266,7 +305,14 @@ export default function Skills() {
   const sectionRef = useRef(null);
   const firstMarqueeRef = useRef(null);
   const secondMarqueeRef = useRef(null);
+  const cursorRef = useRef(null);
+  const cursorPositionRef = useRef({ x: 0, y: 0 });
+  const cursorTargetRef = useRef({ x: 0, y: 0 });
+  const cursorFrameRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [cursorEnabled, setCursorEnabled] = useState(false);
+  const [cursorVisible, setCursorVisible] = useState(false);
+  const [cursorMode, setCursorMode] = useState('default');
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -311,13 +357,94 @@ export default function Skills() {
     };
   }, []);
 
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mousePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const updateCursorAvailability = () => {
+      setCursorEnabled(mousePointer.matches && !reducedMotion.matches);
+      if (reducedMotion.matches || !mousePointer.matches) {
+        setCursorVisible(false);
+      }
+    };
+
+    updateCursorAvailability();
+    reducedMotion.addEventListener('change', updateCursorAvailability);
+    mousePointer.addEventListener('change', updateCursorAvailability);
+
+    return () => {
+      reducedMotion.removeEventListener('change', updateCursorAvailability);
+      mousePointer.removeEventListener('change', updateCursorAvailability);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (cursorEnabled || cursorFrameRef.current === null) return undefined;
+    cancelAnimationFrame(cursorFrameRef.current);
+    cursorFrameRef.current = null;
+    return undefined;
+  }, [cursorEnabled]);
+
+  useEffect(() => () => {
+    if (cursorFrameRef.current !== null) cancelAnimationFrame(cursorFrameRef.current);
+  }, []);
+
+  const animateCursor = () => {
+    if (!cursorEnabled || cursorFrameRef.current !== null) return;
+
+    const step = () => {
+      const current = cursorPositionRef.current;
+      const target = cursorTargetRef.current;
+      current.x += (target.x - current.x) * 0.18;
+      current.y += (target.y - current.y) * 0.18;
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${current.x}px, ${current.y}px, 0)`;
+      }
+
+      if (Math.abs(target.x - current.x) > 0.35 || Math.abs(target.y - current.y) > 0.35) {
+        cursorFrameRef.current = requestAnimationFrame(step);
+      } else {
+        cursorFrameRef.current = null;
+      }
+    };
+
+    cursorFrameRef.current = requestAnimationFrame(step);
+  };
+
+  const handleSkillsPointerMove = (event) => {
+    if (!cursorEnabled || event.pointerType !== 'mouse') return;
+
+    cursorTargetRef.current = { x: event.clientX, y: event.clientY };
+    setCursorVisible(true);
+
+    const target = event.target instanceof Element
+      ? event.target.closest('.skills-tool, .skills-marquee-chip')
+      : null;
+    setCursorMode(target?.matches('.skills-tool') ? 'tile' : target ? 'marquee' : 'default');
+    animateCursor();
+  };
+
+  const handleSkillsPointerLeave = () => {
+    setCursorVisible(false);
+    setCursorMode('default');
+  };
+
   return (
     <section
       id="skills"
       ref={sectionRef}
       className={`skills-section${isVisible ? ' is-visible' : ''}`}
       aria-labelledby="skills-heading"
+      onPointerMove={handleSkillsPointerMove}
+      onPointerLeave={handleSkillsPointerLeave}
     >
+      <div
+        ref={cursorRef}
+        className={`skills-cursor skills-cursor--${cursorMode}${cursorEnabled && cursorVisible ? ' is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        <span className="skills-cursor-disc" />
+      </div>
       <div className="skills-section-inner">
         <p className="skills-eyebrow">
           <span aria-hidden="true">•</span>
