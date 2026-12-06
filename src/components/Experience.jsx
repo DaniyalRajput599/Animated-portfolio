@@ -78,7 +78,7 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative min-h-screen bg-[#04081f] overflow-hidden py-24 px-6 md:px-16"
+      className="relative bg-[#04081f] overflow-hidden py-24 px-6 md:px-16"
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-blue-600/20 blur-[180px] rounded-full pointer-events-none" />
 
