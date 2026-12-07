@@ -24,6 +24,9 @@ export default function Hero() {
   const [isDragging, setIsDragging] = useState(false);
   const [isSpringing, setIsSpringing] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [stageHeight, setStageHeight] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches ? 580 : 540
+  ));
 
   const updateLanyardGeometry = (position = cardPositionRef.current) => {
     const section = sectionRef.current;
@@ -72,6 +75,21 @@ export default function Hero() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const breakpoint = window.matchMedia('(min-width: 640px)');
+    const updateStageHeight = () => setStageHeight(breakpoint.matches ? 580 : 540);
+    breakpoint.addEventListener('change', updateStageHeight);
+    return () => breakpoint.removeEventListener('change', updateStageHeight);
+  }, []);
+
+  useEffect(() => {
+    const flipTimer = window.setTimeout(
+      () => setIsFlipped((flipped) => !flipped),
+      isFlipped ? 2000 : 5000
+    );
+    return () => window.clearTimeout(flipTimer);
+  }, [isFlipped]);
 
   useEffect(
     () => () => {
@@ -402,7 +420,11 @@ export default function Hero() {
         </div>
 
         <div className="relative z-30 order-first flex w-full justify-center pt-4 md:order-last md:col-span-5 md:pt-0">
-          <div ref={lanyardStageRef} className="relative mx-auto h-[540px] w-full max-w-[420px] select-none sm:h-[580px]">
+          <div
+            ref={lanyardStageRef}
+            className="relative mx-auto h-[540px] w-full max-w-[420px] select-none sm:h-[580px]"
+            style={{ height: stageHeight }}
+          >
             <button
               ref={cardRef}
               type="button"
@@ -421,6 +443,8 @@ export default function Hero() {
               className="absolute left-1/2 z-20 aspect-[768/1132] w-[min(100%,300px)] touch-none rounded-[1.25rem] bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               style={{
                 top: `${cardTop}px`,
+                width: 'min(100%, 300px)',
+                aspectRatio: '768 / 1132',
                 transform: `translate3d(calc(-50% + ${cardPosition.x}px), ${cardPosition.y}px, 0) rotate(${cardRotation}deg)`,
                 transition: isDragging || isSpringing ? 'none' : 'transform 120ms linear',
                 cursor: isDragging ? 'grabbing' : 'grab',
