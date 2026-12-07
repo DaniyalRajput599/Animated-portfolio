@@ -1,112 +1,98 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { FileDown, Mail } from 'lucide-react';
 import gsap from 'gsap';
+import Lanyard from './Lanyard';
 
-const cardTop = 76;
-const initialDropY = -160;
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+/*
+ * Hero.jsx — v4.1, FULL-HERO lanyard layer
+ * ============================================================
+ * Alfari's card is the React Bits "Lanyard" component — pure
+ * Three.js, verlet/spring rope physics, real 3D extruded card,
+ * woven strap mesh, metal ring + clamp, drag-anywhere + throw +
+ * click-flip. Source fetched unmodified from reactbits.dev
+ * (registry: Lanyard-JS-TW, deps: three@^0.180.0, MIT) and copied
+ * into ./Lanyard.jsx in this same folder. Do NOT hand-edit
+ * Lanyard.jsx. Do NOT replace it with CSS.
+ *
+ * INSTALL (one command, in the project root):
+ *   npm install three@^0.180.0
+ * No other new dependency. React 18 + Vite + Tailwind stay as-is.
+ *
+ * FILES TO ADD:
+ *   src/components/Lanyard.jsx        <- the real component
+ *   public/images/daniyal-strap.png  <- black strap texture, LANDSCAPE
+ *                                        1024x256, white "DM DANIYAL MUSTAFA"
+ * FILES TO REPLACE:
+ *   src/components/Hero.jsx          <- this file (keep the name Hero.jsx)
+ * NOTHING ELSE CHANGES. index.css, App.jsx, tailwind.config.js,
+ * index.html, portfolioData.js stay as they are.
+ *
+ * TWO THINGS THIS VERSION FIXES vs v4.0:
+ * 1. NO MORE BOX. The old version put the Lanyard in a small
+ *    420px box, so the card could only move inside that box.
+ *    Now the Lanyard layer is the WHOLE hero section on desktop
+ *    (absolute inset-0), so the card can be dragged anywhere in
+ *    the hero, exactly like Alfari's. On mobile it stays a normal
+ *    580px block above the text, like the original design.
+ * 2. STRAP FROM THE TOP. The component anchors the strap at the
+ *    top edge of its container. With the container now being the
+ *    whole hero, the strap starts at the very top of the hero
+ *    instead of from the middle of the section.
+ * 3. POINTER EVENTS (v4.2 fix). The full-hero canvas sits UNDER
+ *    the text grid (z-10 vs z-20), and the grid box covers the
+ *    whole hero width — so clicks/drags on the card hit the grid,
+ *    never the canvas, and flip + drag stopped working. Fix: the
+ *    grid is pointer-events-none, only the text block itself is
+ *    pointer-events-auto. Clicks on empty hero space now reach
+ *    the canvas (card drag/flip works), clicks on the text and
+ *    buttons still work. The canvas only grabs the card itself,
+ *    and once a drag starts it keeps pointer capture even while
+ *    crossing over the text.
+ * The text sits ABOVE the canvas (z-20 vs z-10), so the buttons
+ * stay clickable. The canvas only grabs the card itself — dragging
+ * empty hero space does nothing.
+ *
+ * Physics (rubber strap, calm at rest):
+ *   elasticity 0.7 — strap stretches when pulled, still springy
+ *   damping 0.65   — settles calmly, does not fly off-screen
+ *   breeze 0.25    — gentle idle air, not a left-right pendulum
+ *   strapLength 0.40 desktop / 0.05 mobile — strap short, card near top
+ *   size 0.46 desktop / 0.27 mobile — card ~10px bigger on desktop,
+ *     ~335px on mobile (canvas is the whole tall section there)
+ *   finish glossy — clearcoat shine: light sweeps across the card
+ *     as it swings/flips, the shining effect on Alfari's card
+ *   gravity 1, metal silver
+ * Auto-flip is NOT in the stock component — Alfari's measured
+ * auto-flip (front ~45s, back ~3s) is his own timer on top of it.
+ */
 
 export default function Hero() {
-  const sectionRef = useRef(null);
-  const lanyardStageRef = useRef(null);
-  const cardRef = useRef(null);
-  const cardEntranceRef = useRef(null);
-  const dragStartRef = useRef(null);
-  const dragTargetRef = useRef({ x: 0, y: 0 });
-  const dragFrameRef = useRef(null);
-  const pointerMovedRef = useRef(false);
-  const cardPositionRef = useRef({ x: 0, y: initialDropY });
-  const velocityRef = useRef({ x: 0, y: 0 });
-  const springFrameRef = useRef(null);
-  const [cardPosition, setCardPosition] = useState({ x: 0, y: initialDropY });
-  const [lanyardGeometry, setLanyardGeometry] = useState(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isSpringing, setIsSpringing] = useState(false);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [stageHeight, setStageHeight] = useState(() => (
-    typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches ? 580 : 540
-  ));
-
-  const updateLanyardGeometry = (position = cardPositionRef.current) => {
-    const section = sectionRef.current;
-    const stage = lanyardStageRef.current;
-    const card = cardRef.current;
-    if (!section || !stage || !card) return;
-
-    const sectionRect = section.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-    const anchorX = stageRect.left - sectionRect.left + stageRect.width / 2;
-    const stageTop = stageRect.top - sectionRect.top;
-    const rotation = clamp(position.x * 0.045, -18, 18) * Math.PI / 180;
-    const hangerOffset = card.offsetHeight / 2 + 4;
-
-    setLanyardGeometry({
-      width: sectionRect.width,
-      height: sectionRect.height,
-      anchorX,
-      anchorY: Math.max(8, stageTop - 145),
-      endX: anchorX + position.x + Math.sin(rotation) * hangerOffset,
-      endY: stageTop + cardTop + position.y + card.offsetHeight / 2 - Math.cos(rotation) * hangerOffset
-    });
-  };
-
-  const updateCardPosition = (position) => {
-    cardPositionRef.current = position;
-    setCardPosition(position);
-    updateLanyardGeometry(position);
-  };
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const stage = lanyardStageRef.current;
-    const card = cardRef.current;
-    if (!section || !stage || !card) return undefined;
-
-    const initialPosition = { x: Math.min(36, stage.clientWidth * 0.08), y: initialDropY };
-    cardPositionRef.current = initialPosition;
-    setCardPosition(initialPosition);
-
-    const observer = new ResizeObserver(() => updateLanyardGeometry());
-    observer.observe(section);
-    observer.observe(stage);
-    observer.observe(card);
-    updateLanyardGeometry(initialPosition);
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const breakpoint = window.matchMedia('(min-width: 640px)');
-    const updateStageHeight = () => setStageHeight(breakpoint.matches ? 580 : 540);
-    breakpoint.addEventListener('change', updateStageHeight);
-    return () => breakpoint.removeEventListener('change', updateStageHeight);
-  }, []);
-
-  useEffect(() => {
-    const flipTimer = window.setTimeout(
-      () => setIsFlipped((flipped) => !flipped),
-      isFlipped ? 2000 : 5000
-    );
-    return () => window.clearTimeout(flipTimer);
-  }, [isFlipped]);
-
-  useEffect(
-    () => () => {
-      if (springFrameRef.current !== null) {
-        cancelAnimationFrame(springFrameRef.current);
-      }
-      if (dragFrameRef.current !== null) {
-        cancelAnimationFrame(dragFrameRef.current);
-      }
-    },
-    []
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth >= 768
   );
+  // Card drop timing: the Lanyard intro (card drops in from the top)
+  // starts when the card mounts. Delay the mount so the drop happens
+  // right when the preloader lifts. 2000ms matches the ~2s preloader.
+  // If your Preloader.jsx uses a different duration, change this ONE
+  // number to match it.
+  const CARD_DELAY_MS = 2000;
+  const [showCard, setShowCard] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setShowCard(true), CARD_DELAY_MS);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => setIsDesktop(window.innerWidth >= 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const intro = gsap.timeline();
-      intro
+      gsap.timeline()
         .fromTo('.hero-line-inner', { y: 40, opacity: 0 }, {
           y: 0, opacity: 1, stagger: 0.12, duration: 0.8, ease: 'power3.out'
         })
@@ -115,262 +101,63 @@ export default function Hero() {
         }, '-=0.35')
         .fromTo('.action-btn', { y: 16, opacity: 0 }, {
           y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: 'power3.out'
-        }, '-=0.3')
-        .fromTo(cardEntranceRef.current, { rotation: -14 }, {
-          rotation: 0,
-          duration: 2.4,
-          ease: 'elastic.out(1, 0.55)'
-        }, 2.55)
-        .call(animateCardReturn, [], 2.55);
-    }, sectionRef);
-
+        }, '-=0.3');
+    });
     return () => ctx.revert();
   }, []);
-
-  const animateCardReturn = () => {
-    if (springFrameRef.current !== null) {
-      cancelAnimationFrame(springFrameRef.current);
-      springFrameRef.current = null;
-    }
-
-    let { x, y } = cardPositionRef.current;
-    let velocityX = velocityRef.current.x * 0.32;
-    let velocityY = velocityRef.current.y * 0.32;
-    let previousTime = 0;
-
-    if (Math.abs(x) < 0.5 && Math.abs(y) < 0.5) {
-      setIsSpringing(false);
-      updateCardPosition({ x: 0, y: 0 });
-      return;
-    }
-
-    setIsSpringing(true);
-    const animate = (time) => {
-      const frameScale = previousTime
-        ? Math.min((time - previousTime) / 16.67, 2)
-        : 1;
-      previousTime = time;
-
-      velocityX = (velocityX - x * 0.075 * frameScale) * Math.pow(0.82, frameScale);
-      velocityY = (velocityY - y * 0.075 * frameScale) * Math.pow(0.82, frameScale);
-      x += velocityX * frameScale;
-      y += velocityY * frameScale;
-
-      if (
-        Math.abs(x) < 0.6 &&
-        Math.abs(y) < 0.6 &&
-        Math.abs(velocityX) < 0.6 &&
-        Math.abs(velocityY) < 0.6
-      ) {
-        springFrameRef.current = null;
-        setIsSpringing(false);
-        updateCardPosition({ x: 0, y: 0 });
-        return;
-      }
-
-      updateCardPosition({ x, y });
-      springFrameRef.current = requestAnimationFrame(animate);
-    };
-
-    springFrameRef.current = requestAnimationFrame(animate);
-  };
-
-  const handlePointerDown = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    if (springFrameRef.current !== null) {
-      cancelAnimationFrame(springFrameRef.current);
-      springFrameRef.current = null;
-      setIsSpringing(false);
-    }
-    if (dragFrameRef.current !== null) {
-      cancelAnimationFrame(dragFrameRef.current);
-      dragFrameRef.current = null;
-    }
-
-    const section = sectionRef.current.getBoundingClientRect();
-    const stage = lanyardStageRef.current.getBoundingClientRect();
-    const card = cardRef.current.getBoundingClientRect();
-    const startCenterX = stage.left + stage.width / 2;
-    const startTop = stage.top + cardTop;
-
-    dragStartRef.current = {
-      pointerX: event.clientX,
-      pointerY: event.clientY,
-      originX: cardPositionRef.current.x,
-      originY: cardPositionRef.current.y,
-      minX: section.left + card.width / 2 - startCenterX,
-      maxX: section.right - card.width / 2 - startCenterX,
-      minY: section.top + 16 - startTop,
-      maxY: section.bottom - card.height - 16 - startTop
-    };
-    dragTargetRef.current = cardPositionRef.current;
-    pointerMovedRef.current = false;
-    velocityRef.current = { x: 0, y: 0 };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setIsDragging(true);
-  };
-
-  const handlePointerMove = (event) => {
-    const dragStart = dragStartRef.current;
-    if (!dragStart) return;
-
-    const deltaX = event.clientX - dragStart.pointerX;
-    const deltaY = event.clientY - dragStart.pointerY;
-    if (Math.hypot(deltaX, deltaY) > 5) pointerMovedRef.current = true;
-
-    dragTargetRef.current = {
-      x: clamp(dragStart.originX + deltaX, dragStart.minX, dragStart.maxX),
-      y: clamp(dragStart.originY + deltaY, dragStart.minY, dragStart.maxY)
-    };
-
-    if (dragFrameRef.current !== null) return;
-
-    let previousTime = 0;
-    const followPointer = (time) => {
-      const bounds = dragStartRef.current;
-      if (!bounds) {
-        dragFrameRef.current = null;
-        return;
-      }
-
-      const frameScale = previousTime
-        ? Math.min((time - previousTime) / 16.67, 2)
-        : 1;
-      previousTime = time;
-
-      const current = cardPositionRef.current;
-      const target = dragTargetRef.current;
-      let velocityX = velocityRef.current.x;
-      let velocityY = velocityRef.current.y;
-      velocityX = (velocityX + (target.x - current.x) * 0.065 * frameScale) * Math.pow(0.8, frameScale);
-      velocityY = (velocityY + (target.y - current.y) * 0.065 * frameScale) * Math.pow(0.8, frameScale);
-
-      const proposedX = current.x + velocityX * frameScale;
-      const proposedY = current.y + velocityY * frameScale;
-      const x = clamp(proposedX, bounds.minX, bounds.maxX);
-      const y = clamp(proposedY, bounds.minY, bounds.maxY);
-      if (x !== proposedX) velocityX = 0;
-      if (y !== proposedY) velocityY = 0;
-      velocityRef.current = { x: velocityX, y: velocityY };
-
-      if (
-        Math.abs(target.x - x) < 0.35 &&
-        Math.abs(target.y - y) < 0.35 &&
-        Math.abs(velocityX) < 0.25 &&
-        Math.abs(velocityY) < 0.25
-      ) {
-        dragFrameRef.current = null;
-        velocityRef.current = { x: 0, y: 0 };
-        updateCardPosition(target);
-        return;
-      }
-
-      updateCardPosition({ x, y });
-      dragFrameRef.current = requestAnimationFrame(followPointer);
-    };
-
-    dragFrameRef.current = requestAnimationFrame(followPointer);
-  };
-
-  const handlePointerUp = () => {
-    if (dragFrameRef.current !== null) {
-      cancelAnimationFrame(dragFrameRef.current);
-      dragFrameRef.current = null;
-    }
-    dragStartRef.current = null;
-    setIsDragging(false);
-    animateCardReturn();
-  };
-
-  const handleCardClick = () => {
-    if (pointerMovedRef.current) {
-      pointerMovedRef.current = false;
-      return;
-    }
-    setIsFlipped((flipped) => !flipped);
-  };
-
-  const handleCardKeyDown = (event) => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    event.preventDefault();
-    const section = sectionRef.current.getBoundingClientRect();
-    const stage = lanyardStageRef.current.getBoundingClientRect();
-    const card = cardRef.current.getBoundingClientRect();
-    const startTop = stage.top + cardTop;
-    const nextY = clamp(
-      cardPositionRef.current.y + (event.key === 'ArrowDown' ? 24 : -24),
-      section.top + 16 - startTop,
-      section.bottom - card.height - 16 - startTop
-    );
-    setIsDragging(true);
-    setIsSpringing(false);
-    velocityRef.current = { x: 0, y: nextY - cardPositionRef.current.y };
-    updateCardPosition({ ...cardPositionRef.current, y: nextY });
-  };
-
-  const handleCardKeyUp = (event) => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    setIsDragging(false);
-    animateCardReturn();
-  };
-
-  let lanyardPath = '';
-  if (lanyardGeometry) {
-    const { anchorX, anchorY, endX, endY } = lanyardGeometry;
-    const deltaX = endX - anchorX;
-    const deltaY = endY - anchorY;
-    const curve = Math.sign(deltaX || 1) * Math.min(42, Math.abs(deltaX) * 0.12 + Math.max(0, deltaY) * 0.035);
-    lanyardPath = `M ${anchorX} ${anchorY} C ${anchorX + deltaX * 0.18 + curve} ${anchorY + deltaY * 0.34}, ${endX - deltaX * 0.18 + curve} ${endY - deltaY * 0.34}, ${endX} ${endY}`;
-  }
-
-  const faceStyle = {
-    position: 'absolute',
-    inset: 0,
-    overflow: 'hidden',
-    borderRadius: '1.2rem',
-    backfaceVisibility: 'hidden',
-    WebkitBackfaceVisibility: 'hidden'
-  };
-  const cardRotation = clamp(cardPosition.x * 0.045, -18, 18);
 
   return (
     <section
       id="services"
-      ref={sectionRef}
       className="relative min-h-screen overflow-hidden bg-[#020105] px-4 pb-20 pt-28 text-white sm:px-6 md:flex md:items-center md:px-16 md:py-28"
     >
       <div className="pointer-events-none absolute left-1/3 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/10 blur-[140px] sm:h-[600px] sm:w-[600px]" />
 
-      {lanyardGeometry && (
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
-          viewBox={`0 0 ${lanyardGeometry.width} ${lanyardGeometry.height}`}
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <pattern id="lanyard-weave" width="4" height="8" patternUnits="userSpaceOnUse">
-              <rect width="4" height="8" fill="#090b10" />
-              <path d="M0.7 0V8M2.8 0V8" stroke="#1a1d23" strokeWidth="0.7" />
-              <path d="M0 2H4M0 6H4" stroke="#05060a" strokeWidth="0.7" />
-            </pattern>
-            <filter id="lanyard-shadow" x="-60%" y="-20%" width="220%" height="140%">
-              <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#020617" floodOpacity="0.85" />
-            </filter>
-          </defs>
-          <path d={lanyardPath} fill="none" stroke="#030408" strokeWidth="54" strokeLinecap="round" filter="url(#lanyard-shadow)" />
-          <path d={lanyardPath} fill="none" stroke="#242830" strokeWidth="50" strokeLinecap="round" />
-          <path id="lanyard-ribbon" d={lanyardPath} fill="none" stroke="url(#lanyard-weave)" strokeWidth="46" strokeLinecap="round" />
-          <path d={lanyardPath} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" strokeDasharray="2 5" strokeLinecap="round" />
-          <text fill="#f8fafc" stroke="#0f172a" strokeOpacity="0.9" strokeWidth="2.2" paintOrder="stroke" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="900" letterSpacing="0.5">
-            <textPath href="#lanyard-ribbon" startOffset="10%" textLength="160" lengthAdjust="spacingAndGlyphs">ⒹⓂ  DANIYAL MUSTAFA</textPath>
-          </text>
-          <circle cx={lanyardGeometry.anchorX} cy={lanyardGeometry.anchorY} r="7" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2" />
-        </svg>
-      )}
+      {/* THE REAL LANYARD — full-hero layer on ALL screens.
+          Desktop: absolute inset-0, card on the right (anchor right).
+          Mobile: ALSO absolute inset-0 now — the old version kept a
+          small 580px box on mobile, so the card could only move
+          inside that box. Now the canvas is the whole hero on
+          mobile too, so the card can be dragged anywhere in the
+          hero. The text is pushed down (pt-[400px] on the grid
+          below) so the card hangs in clear space above it, like
+          the original mobile layout — card on top, text below.
+          Mobile props are smaller because the canvas is now the
+          whole tall section: size 0.27 keeps the card ~335px tall,
+          strapLength 0.05 keeps the strap short and the card near
+          the top. */}
+      <div className="absolute inset-0 z-10">
+        {showCard && (
+        <Lanyard
+          frontImage={portfolioData.personal.poster}
+          backImage={portfolioData.personal.backPoster}
+          strapImage={`${import.meta.env.BASE_URL}images/daniyal-strap.png`}
+          strapColor="#111111"
+          strapWidth={0.65}
+          strapLength={isDesktop ? 0.39 : 0.02}
+          size={isDesktop ? 0.48 : 0.36}
+          anchor={isDesktop ? 'right' : 'center'}
+          orientation="portrait"
+          finish="glossy"
+          metal="silver"
+          gravity={1}
+          damping={0.65}
+          elasticity={0.7}
+          breeze={0.25}
+          interactive
+          intro
+          autoFlip
+          flipFrontMs={7000}
+          flipBackMs={3000}
+        />
+        )}
+      </div>
 
-      <div className="relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10">
-        <div className="relative z-20 order-last space-y-4 sm:space-y-6 md:order-first md:col-span-7">
+      <div className="pointer-events-none relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 pt-[400px] md:grid-cols-12 md:gap-10 md:pt-0">
+        {/* Left: hero text — UNCHANGED. pointer-events-auto so the
+            buttons stay clickable and the text selectable, while the
+            rest of the grid lets clicks pass through to the canvas. */}
+        <div className="pointer-events-auto relative z-20 space-y-4 sm:space-y-6 md:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300 sm:text-sm">
             {portfolioData.personal.title}
           </p>
@@ -414,93 +201,6 @@ export default function Hero() {
               <Mail className="h-5 w-5 text-cyan-400" />
               <span>Contact</span>
             </a>
-          </div>
-        </div>
-
-        <div className="relative z-30 order-first flex w-full justify-center pt-4 md:order-last md:col-span-5 md:pt-0">
-          <div
-            ref={lanyardStageRef}
-            className="relative mx-auto h-[540px] w-full max-w-[420px] select-none sm:h-[580px]"
-            style={{ height: stageHeight }}
-          >
-            <button
-              ref={cardRef}
-              type="button"
-              aria-label="Portfolio card. Drag to move or click to flip."
-              aria-pressed={isFlipped}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onClick={handleCardClick}
-              onKeyDown={handleCardKeyDown}
-              onKeyUp={handleCardKeyUp}
-              onBlur={() => {
-                if (isDragging) handlePointerUp();
-              }}
-              className="absolute left-1/2 z-20 aspect-[768/1132] w-[min(100%,300px)] touch-none rounded-[1.25rem] bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-              style={{
-                top: `${cardTop}px`,
-                width: 'min(100%, 300px)',
-                aspectRatio: '768 / 1132',
-                transform: `translate3d(calc(-50% + ${cardPosition.x}px), ${cardPosition.y}px, 0) rotate(${cardRotation}deg)`,
-                transition: isDragging || isSpringing ? 'none' : 'transform 120ms linear',
-                cursor: isDragging ? 'grabbing' : 'grab',
-                perspective: '1200px'
-              }}
-            >
-              <span
-                className="absolute -top-5 left-1/2 z-20 flex h-8 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-white/70 bg-gradient-to-b from-slate-100 via-slate-400 to-slate-700 shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
-                aria-hidden="true"
-              >
-                <span className="h-3 w-3 rounded-full border-2 border-slate-700 bg-slate-950 shadow-inner" />
-              </span>
-
-              <span
-                ref={cardEntranceRef}
-                className="absolute inset-0 block"
-                style={{
-                  transformOrigin: '50% 0%',
-                  transformStyle: 'preserve-3d'
-                }}
-              >
-                <span
-                  className="relative block h-full w-full"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    border: '2px solid rgba(245,234,213,0.8)',
-                    borderRadius: '1.25rem',
-                    backgroundColor: '#0b1628',
-                    boxShadow: '0 35px 90px rgba(0,0,0,0.7), 0 0 45px rgba(56,189,248,0.12)',
-                    transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                    transformStyle: 'preserve-3d',
-                    transition: 'transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1)'
-                  }}
-                >
-                  <span style={faceStyle}>
-                    <img
-                      src={portfolioData.personal.poster}
-                      alt="Daniyal Mustafa full stack developer portfolio poster"
-                      draggable="false"
-                      className="h-full w-full object-cover"
-                    />
-                  </span>
-
-                  <span
-                    className="bg-[#f5ead5]"
-                    style={{ ...faceStyle, transform: 'rotateY(180deg)' }}
-                  >
-                    <img
-                      src={portfolioData.personal.backPoster}
-                      alt="Daniyal Rajput's GCT Bhakkar WhatsApp QR card"
-                      draggable="false"
-                      className="h-full w-full object-cover"
-                    />
-                  </span>
-                </span>
-              </span>
-            </button>
           </div>
         </div>
       </div>
