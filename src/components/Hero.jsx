@@ -349,23 +349,21 @@ export default function Hero() {
           preserveAspectRatio="none"
         >
           <defs>
-            <linearGradient id="lanyard-gradient" x1="0" x2="0.9" y1="0" y2="1">
-              <stop offset="0%" stopColor="#e2e8f0" />
-              <stop offset="20%" stopColor="#1e293b" />
-              <stop offset="48%" stopColor="#0b1120" />
-              <stop offset="72%" stopColor="#334155" />
-              <stop offset="100%" stopColor="#cbd5e1" />
-            </linearGradient>
+            <pattern id="lanyard-weave" width="4" height="8" patternUnits="userSpaceOnUse">
+              <rect width="4" height="8" fill="#090b10" />
+              <path d="M0.7 0V8M2.8 0V8" stroke="#1a1d23" strokeWidth="0.7" />
+              <path d="M0 2H4M0 6H4" stroke="#05060a" strokeWidth="0.7" />
+            </pattern>
             <filter id="lanyard-shadow" x="-60%" y="-20%" width="220%" height="140%">
               <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#020617" floodOpacity="0.85" />
             </filter>
           </defs>
-          <path id="lanyard-ribbon" d={lanyardPath} fill="none" stroke="#020617" strokeWidth="21" strokeLinecap="round" filter="url(#lanyard-shadow)" />
-          <path d={lanyardPath} fill="none" stroke="url(#lanyard-gradient)" strokeWidth="15" strokeLinecap="round" />
-          <path d={lanyardPath} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.5" strokeLinecap="round" />
-          <path d={lanyardPath} fill="none" stroke="#020617" strokeOpacity="0.72" strokeWidth="1.8" strokeDasharray="1.5 3" strokeLinecap="round" />
-          <text fill="#f8fafc" stroke="#0f172a" strokeOpacity="0.85" strokeWidth="2.2" paintOrder="stroke" fontFamily="monospace" fontSize="8" fontWeight="900" letterSpacing="0.6">
-            <textPath href="#lanyard-ribbon" startOffset="2%" textLength="105" lengthAdjust="spacingAndGlyphs">DANIYAL MUSTAFA</textPath>
+          <path d={lanyardPath} fill="none" stroke="#030408" strokeWidth="54" strokeLinecap="round" filter="url(#lanyard-shadow)" />
+          <path d={lanyardPath} fill="none" stroke="#242830" strokeWidth="50" strokeLinecap="round" />
+          <path id="lanyard-ribbon" d={lanyardPath} fill="none" stroke="url(#lanyard-weave)" strokeWidth="46" strokeLinecap="round" />
+          <path d={lanyardPath} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" strokeDasharray="2 5" strokeLinecap="round" />
+          <text fill="#f8fafc" stroke="#0f172a" strokeOpacity="0.9" strokeWidth="2.2" paintOrder="stroke" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="900" letterSpacing="0.5">
+            <textPath href="#lanyard-ribbon" startOffset="10%" textLength="160" lengthAdjust="spacingAndGlyphs">ⒹⓂ  DANIYAL MUSTAFA</textPath>
           </text>
           <circle cx={lanyardGeometry.anchorX} cy={lanyardGeometry.anchorY} r="7" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2" />
         </svg>
