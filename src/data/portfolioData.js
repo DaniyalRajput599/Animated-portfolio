@@ -84,9 +84,9 @@ export const portfolioData = {
     },
     {
       year: "2024",
-      role: "Freelance Developer",
-      desc: "Developed dashboards, landing pages and automation tools for clients.",
-      stack: "React • Node.js • MongoDB"
+      role: "Learning & Experimentation",
+      desc: "Just learning and experimenting with new technologies, frameworks, and design patterns to stay ahead in the field.",
+      stack: "HTML  • CSS • JavaScript • React • GSAP"
     },
     {
       year: "MEDIA",
@@ -144,7 +144,7 @@ export const portfolioData = {
     },
     {
       id: "04",
-      title: "Genius",
+      title: "Online Appointment system",
       tagline: "04 // AI REASONING & AUTOMATION",
       desc: "AI system which understands your problem and provides solutions.",
       image: imagePath("project-04.svg"),
