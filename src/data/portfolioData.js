@@ -56,9 +56,9 @@ export const portfolioData = {
       "With a strong focus on user-centered design, performance, and seamless interactions, I build websites that not only look exceptional but also deliver intuitive navigation and meaningful results."
     ],
     stats: [
-      { number: "2+", label: "Experience" },
-      { number: "20+", label: "Projects" },
-      { number: "15+", label: "Happy Clients" }
+      { number: "5+", label: "Experience" },
+      { number: "7+", label: "Projects" },
+      { number: "4+", label: "Happy Clients" }
     ],
     skillsPills: [
       { name: "Figma", color: "#A259FF" },
@@ -99,7 +99,7 @@ export const portfolioData = {
   projects: [
     {
       id: "01",
-      title: "Novacart",
+      title: "Gct Bhakkar",
       tagline: "01 // E-COMMERCE & WEBGL",
       desc: "Modern e-commerce platform built for high conversion and smooth UX.",
       image: imagePath("project-01.svg"),
