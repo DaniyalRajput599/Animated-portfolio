@@ -89,10 +89,10 @@ export const portfolioData = {
       stack: "HTML  • CSS • JavaScript • React • GSAP"
     },
     {
-      year: "MEDIA",
-      role: "Patrex Media",
-      desc: "Worked on creative digital branding, UI systems, motion design and web experiences.",
-      stack: "React • FastAPI • AI • GSAP"
+      year: "2023",
+      role: "Just started my career as a Front-End Web Designer & UI/UX Designer",
+      desc: "Started my career as a Front-End Web Designer & UI/UX Designer, focusing on creating visually appealing and user-friendly web applications.",
+      stack: "Mern stack • React • Tailwind CSS • GSAP"
     }
   ],
 
