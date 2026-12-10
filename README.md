@@ -107,3 +107,4 @@ Use the [deployment guide](./DEPLOYMENT.md) when the portfolio is ready to go li
 The [documentation index](./docs/README.md) links guides for the [technologies](./docs/technologies.md), [integrations](./docs/integrations.md), [design strategy](./docs/design-strategy.md), [architecture](./docs/architecture.md), [content and assets](./docs/content-and-assets.md), [animations and accessibility](./docs/animations-and-accessibility.md), [contact API](./docs/contact-api.md), and [development and testing](./docs/development-and-testing.md). Repository-specific coding-agent rules are in [AGENTS.md](./AGENTS.md).
 it's my beautifull portfolio that maden  by daniyal rajput and it's the firs attempt to gave him beautfiull prize.
 hello friend how are you if you want to make this type of portfolio or any amazing ideas then contact me .
+can you hear me .
