@@ -129,15 +129,15 @@ export const portfolioData = {
     },
     {
       id: "03",
-      title: "Nova Studio",
-      tagline: "03 // EDITORIAL & MOTION",
+      title: "Cinematic Studio",
+      tagline: "IT'S the creative studio website with cinematic storytelling experience.",
       desc: "Creative studio website with cinematic storytelling experience.",
       image: imagePath("project-03.svg"),
       tags: ["React", "GSAP ScrollTrigger", "Tailwind CSS", "Lenis", "Figma"],
       features: [
-        "Dual-axis parallax gallery showcase with progressive image loading",
+        "ready to use cinematic storytelling framework with scroll-driven narrative",
         "Custom magnetic cursor interactions with context-aware previews",
-        "Fluid typography scaling seamlessly from 390px to 4K displays",
+        "most advanced scroll-triggered animations and transitions",
         "Recipient of multiple international CSS and FWA web awards"
       ],
       metrics: { "Industry Awards": "3x FWA", "Scroll Completion": "89%", "Client Retention": "100%" }
