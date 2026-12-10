@@ -114,9 +114,9 @@ export const portfolioData = {
     },
     {
       id: "02",
-      title: "Shree Ji",
-      tagline: "02 // BRAND IDENTITY & RETAIL",
-      desc: "Brand identity and digital experience for premium retail business.",
+      title: "Daily EOD FORm<",
+      tagline: "Doctor and Patient Management System",
+      desc: "it's help the owner to manage their daily operations.",
       image: imagePath("project-02.svg"),
       tags: ["Next.js", "FastAPI", "PyTorch", "GSAP", "Tailwind"],
       features: [
