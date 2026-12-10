@@ -162,6 +162,6 @@ export const portfolioData = {
   skills: [
     "HTML", "CSS", "JavaScript", "React",
     "GSAP", "Figma", "Node", "Next",
-    "Express", "EJS", "SQL", "Frontend"
+    "Express", "EJS", "SQL", "Frontend","UI/UX", "Tailwind CSS", "Zustand", "FastAPI"
   ]
 };
