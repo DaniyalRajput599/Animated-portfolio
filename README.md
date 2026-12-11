@@ -109,3 +109,4 @@ it's my beautifull portfolio that maden  by daniyal rajput and it's the firs att
 hello friend how are you if you want to make this type of portfolio or any amazing ideas then contact me .
 can you hear me .
 .hello friends it's text for commit to make streak long 
+I am a software developer and ai engeenier how you 
