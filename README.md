@@ -110,3 +110,7 @@ hello friend how are you if you want to make this type of portfolio or any amazi
 can you hear me .
 .hello friends it's text for commit to make streak long 
 I am a software developer and ai engeenier how you 
+Hello friends how are you guys 
+how can i help you 
+what's goin on 
+it's the commit massage
