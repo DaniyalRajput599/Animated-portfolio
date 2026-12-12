@@ -114,3 +114,5 @@ Hello friends how are you guys
 how can i help you 
 what's goin on 
 it's the commit massage
+hello si lo lo lo friends it's the commitment on github 
+terms and condittions and now you love me love me not 
