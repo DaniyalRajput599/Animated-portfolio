@@ -105,15 +105,8 @@ Use the [deployment guide](./DEPLOYMENT.md) when the portfolio is ready to go li
 ## Documentation
 
 The [documentation index](./docs/README.md) links guides for the [technologies](./docs/technologies.md), [integrations](./docs/integrations.md), [design strategy](./docs/design-strategy.md), [architecture](./docs/architecture.md), [content and assets](./docs/content-and-assets.md), [animations and accessibility](./docs/animations-and-accessibility.md), [contact API](./docs/contact-api.md), and [development and testing](./docs/development-and-testing.md). Repository-specific coding-agent rules are in [AGENTS.md](./AGENTS.md).
-it's my beautifull portfolio that maden  by daniyal rajput and it's the firs attempt to gave him beautfiull prize.
-hello friend how are you if you want to make this type of portfolio or any amazing ideas then contact me .
-can you hear me .
-.hello friends it's text for commit to make streak long 
-I am a software developer and ai engeenier how you 
-Hello friends how are you guys 
-how can i help you 
-what's goin on 
-it's the commit massage
+
 hello si lo lo lo friends it's the commitment on github 
 terms and condittions and now you love me love me not 
 hey brohow are you how can i help you today is the day where you mmeets the wind for about to action and night watch
+any one want to build this type of portfolio then dm me for link 
