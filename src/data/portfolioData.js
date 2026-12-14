@@ -20,8 +20,8 @@ export const portfolioData = {
     phone: "+923467584980",
     status: "Available for freelance & full-time opportunities",
     avatar: imagePath("avatar.svg"),
-    poster: imagePath("daniyal-portfolio-poster.png"),
-    backPoster: imagePath("daniyal-gct-bhakkar-card.png"),
+    poster: imagePath("daniyal-portfolio-poster.webp"),
+    backPoster: imagePath("daniyal-portfolio-back-poster.webp"),
     workspaceHero: imagePath("workspace-hero.svg"),
     resumeUrl: "/resume.pdf"
   },
