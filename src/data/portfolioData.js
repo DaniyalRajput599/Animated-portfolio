@@ -19,7 +19,7 @@ export const portfolioData = {
     email: "danyalr733@gmail.com",
     phone: "+923467584980",
     status: "Available for freelance & full-time opportunities",
-    avatar: imagePath("avatar.svg"),
+    avatar: imagePath("about-pic.jpg"),
     poster: imagePath("daniyal-portfolio-poster.webp"),
     backPoster: imagePath("daniyal-portfolio-back-poster.webp"),
     workspaceHero: imagePath("workspace-hero.svg"),
