@@ -52,7 +52,7 @@ export default function Hero() {
           strapColor="#111111"
           strapWidth={0.65}
           strapLength={isDesktop ? 0.39 : 0.02}
-          size={isDesktop ? 0.48 : 0.36}
+          size={isDesktop ? 0.50 : 0.36}
           anchor={isDesktop ? 'right' : 'center'}
           orientation="portrait"
           finish="glossy"
