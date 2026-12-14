@@ -2,11 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { Menu, X, ArrowUpRight, FileDown } from 'lucide-react';
 
-const logoUrl = `${import.meta.env.BASE_URL}images/crowned-rd-shield-monogram.png`;
-const logoStyle = {
-  filter: 'invert(1)',
-  mixBlendMode: 'screen'
-};
+const logoUrl = `${import.meta.env.BASE_URL}images/dm-logo.svg`;
+const logoStyle = {};
 
 const navigation = [
   { id: 'services', label: 'Home' },
