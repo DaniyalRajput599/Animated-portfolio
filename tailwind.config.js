@@ -8,23 +8,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#040711',
+        background: '#09090B',
         surface: {
-          DEFAULT: '#0a0f24',
-          subtle: '#0f172a',
-          card: 'rgba(15, 23, 42, 0.65)',
-          border: 'rgba(255, 255, 255, 0.08)',
-          hover: 'rgba(255, 255, 255, 0.12)',
+          DEFAULT: 'rgba(255, 255, 255, 0.015)',
+          subtle: '#101013',
+          card: 'rgba(255, 255, 255, 0.015)',
+          border: '#232329',
+          hover: '#2E2E35',
         },
         primary: {
-          DEFAULT: '#38bdf8', // Neon Cyan
-          glow: '#0284c7',
+          DEFAULT: '#F4F4F5',
+          glow: '#F4F4F5',
         },
         accent: {
-          DEFAULT: '#6366f1', // Indigo / Purple
-          purple: '#a855f7',
-          cyan: '#06b6d4',
-          electric: '#22d3ee',
+          DEFAULT: '#8B7CF6',
+          violet: '#8B7CF6',
+          lavender: '#B8ADFF',
         }
       },
       fontFamily: {

@@ -6,7 +6,7 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="projects" className="bg-[#050816] pt-28 sm:pt-36 pb-36 sm:pb-48">
+    <section id="projects" className="pt-28 sm:pt-36 pb-36 sm:pb-48">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <h1 className="text-center text-white text-5xl sm:text-6xl md:text-7xl font-black mb-20 tracking-tight">
           WORK
@@ -27,19 +27,19 @@ export default function Projects() {
               <div className="absolute inset-0 border border-white/20 bg-gradient-to-t from-black/90 via-black/50 to-black/30" />
 
               <div className="text-content relative z-10 flex h-[60vh] md:h-[70vh] lg:h-[80vh] flex-col justify-end px-6 py-10 sm:px-10 sm:py-12 md:px-14 md:py-16 text-white">
-                <span className="text-sm sm:text-base text-[#818cf8] font-semibold mb-3 font-mono">
+                <span className="text-sm sm:text-base text-[#B8ADFF] font-semibold mb-3 font-mono">
                   {project.tagline}
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
                   {project.title}
                 </h2>
-                <p className="mt-4 max-w-2xl text-sm sm:text-base text-white/80 leading-7">
+                <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#A1A1AA] leading-7">
                   {project.desc}
                 </p>
                 <div>
                   <button
                     onClick={() => setSelectedProject(project)}
-                    className="mt-6 inline-flex rounded-full bg-indigo-600 px-7 py-3.5 text-sm sm:text-base font-semibold text-white transition hover:bg-indigo-500 shadow-lg shadow-indigo-600/30"
+                    className="mt-6 inline-flex rounded-full bg-[#F4F4F5] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#09090B] transition hover:bg-white"
                   >
                     View Project →
                   </button>

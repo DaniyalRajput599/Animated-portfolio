@@ -27,11 +27,11 @@ export default function ProjectModal({ project, onClose }) {
       />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-4xl bg-[#090e24] border border-cyan-400/30 rounded-2xl shadow-2xl shadow-cyan-950/50 overflow-hidden z-10 my-8 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-4xl bg-[#101013] border border-[#232329] rounded-2xl overflow-hidden z-10 my-8 animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         {/* Modal Top Header Bar */}
-        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#060a1a]/90 backdrop-blur-md">
+        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 border-b border-[#232329] bg-[#101013]/90 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xl font-bold text-cyan-400">
+            <span className="font-mono text-xl font-bold text-[#8B7CF6]">
               {project.id}
             </span>
             <div className="h-4 w-px bg-white/20" />
@@ -43,7 +43,7 @@ export default function ProjectModal({ project, onClose }) {
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-full border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-2 rounded-full border border-[#232329] text-[#A1A1AA] hover:border-[#2E2E35] hover:text-white hover:bg-white/[0.04] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -52,23 +52,23 @@ export default function ProjectModal({ project, onClose }) {
         {/* Scrollable Content Body */}
         <div className="p-6 md:p-8 overflow-y-auto flex flex-col gap-6">
           {/* Visual Preview Banner */}
-          <div className="w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/10 shadow-lg relative bg-black/40">
+          <div className="w-full aspect-[16/10] rounded-xl overflow-hidden border border-[#232329] relative bg-white/[0.015]">
             <img
               src={project.image}
               alt={project.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-mono text-xs text-cyan-300">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#101013]/90 backdrop-blur-md border border-[#2E2E35] font-mono text-xs text-[#B8ADFF]">
               {project.tagline}
             </div>
           </div>
 
           {/* Description & Overview */}
           <div className="flex flex-col gap-3">
-            <h4 className="text-xs uppercase font-mono tracking-widest text-cyan-400 font-semibold">
+            <h4 className="text-xs uppercase font-mono tracking-widest text-[#B8ADFF] font-semibold">
               Project Overview &amp; Objective
             </h4>
-            <p className="text-slate-200 text-base md:text-lg leading-relaxed">
+            <p className="text-[#A1A1AA] text-base md:text-lg leading-relaxed">
               {project.desc}
             </p>
           </div>
@@ -76,18 +76,18 @@ export default function ProjectModal({ project, onClose }) {
           {/* Key Features List */}
           {project.features && (
             <div className="flex flex-col gap-3 pt-2">
-              <h4 className="text-xs uppercase font-mono tracking-widest text-slate-400 font-semibold flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <h4 className="text-xs uppercase font-mono tracking-widest text-[#71717A] font-semibold flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#8B7CF6]" />
                 <span>Architecture Highlights &amp; Capabilities</span>
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {project.features.map((feature, fIdx) => (
                   <div
                     key={fIdx}
-                    className="p-3.5 rounded-xl border border-white/5 bg-white/[0.02] flex items-start gap-3"
+                    className="p-3.5 rounded-xl border border-[#232329] bg-white/[0.015] flex items-start gap-3"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span className="text-sm text-slate-300">{feature}</span>
+                    <span className="text-sm text-[#A1A1AA]">{feature}</span>
                   </div>
                 ))}
               </div>
@@ -96,13 +96,13 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Performance & Impact Metrics */}
           {project.metrics && (
-            <div className="p-5 rounded-xl border border-white/10 bg-[#040714] flex flex-wrap items-center justify-around gap-4">
+            <div className="p-5 rounded-xl border border-[#232329] bg-white/[0.015] flex flex-wrap items-center justify-around gap-4">
               {Object.entries(project.metrics).map(([key, val], mIdx) => (
                 <div key={mIdx} className="flex flex-col items-center">
-                  <span className="font-display font-bold text-2xl text-cyan-400">
+                  <span className="font-display font-bold text-2xl text-[#8B7CF6]">
                     {val}
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#71717A]">
                     {key.replace(/([A-Z])/g, ' $1')}
                   </span>
                 </div>
@@ -112,14 +112,14 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Tech Stack Pills */}
           <div className="flex flex-col gap-2">
-            <h4 className="text-xs uppercase font-mono tracking-widest text-slate-400">
+            <h4 className="text-xs uppercase font-mono tracking-widest text-[#71717A]">
               Technologies Utilized
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag, tIdx) => (
                 <span
                   key={tIdx}
-                  className="px-3 py-1 rounded-full text-xs font-mono border border-cyan-400/20 bg-cyan-950/30 text-cyan-200"
+                  className="px-3 py-1 rounded-full text-xs font-mono border border-[#232329] bg-white/[0.015] text-[#A1A1AA]"
                 >
                   {tag}
                 </span>
@@ -128,12 +128,12 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           {/* Action Links */}
-          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-4 border-t border-[#232329] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <a
                 href={project.liveUrl}
                 onClick={(e) => { e.preventDefault(); alert(`Live interactive preview for ${project.title} is embedded in this showcase!`); }}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-cyan-300 transition-colors shadow-lg shadow-cyan-400/20"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F4F4F5] text-[#09090B] font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors"
               >
                 <span>Live Showcase</span>
                 <ExternalLink className="w-4 h-4" />
@@ -142,7 +142,7 @@ export default function ProjectModal({ project, onClose }) {
               <a
                 href={project.githubUrl}
                 onClick={(e) => { e.preventDefault(); alert(`Source repository for ${project.title} is available in developer showcase archives.`); }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-white text-white font-medium text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#232329] hover:border-[#2E2E35] text-[#A1A1AA] hover:text-white font-medium text-xs uppercase tracking-wider transition-colors"
               >
                 <Code2 className="w-4 h-4" />
                 <span>Source Code</span>
@@ -151,7 +151,7 @@ export default function ProjectModal({ project, onClose }) {
 
             <button
               onClick={onClose}
-              className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
+              className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-[#71717A] hover:text-white transition-colors"
             >
               Close Preview
             </button>

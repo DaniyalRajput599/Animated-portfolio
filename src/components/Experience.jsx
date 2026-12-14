@@ -78,34 +78,32 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative bg-[#04081f] overflow-hidden py-24 px-6 md:px-16"
+      className="relative overflow-hidden py-24 px-6 md:px-16"
     >
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-blue-600/20 blur-[180px] rounded-full pointer-events-none" />
-
       <div className="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16">
         {/* Left: Sticky Title Block */}
         <div className="lg:sticky lg:top-24 h-fit">
-          <span className="px-4 py-2 rounded-full border border-white/20 bg-white/5 text-white text-sm font-mono uppercase tracking-widest inline-flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span>✦ EXPERIENCE</span>
+          <span className="px-4 py-2 rounded-full border border-[#232329] bg-white/[0.015] text-[#B8ADFF] text-sm font-mono uppercase tracking-widest inline-flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-[#8B7CF6]" />
+            <span className="text-[#B8ADFF]">✦ EXPERIENCE</span>
           </span>
           <h2 className="text-5xl sm:text-6xl font-bold text-white mt-8 tracking-tight">
             CAREER &amp; HIGHLIGHTS
           </h2>
-          <p className="text-gray-300 text-xl mt-6 max-w-md leading-relaxed">
+          <p className="text-[#A1A1AA] text-xl mt-6 max-w-md leading-relaxed">
             Building AI systems, scalable apps and creative digital products.
           </p>
         </div>
 
         <div className="relative">
-          <div className="absolute left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-400 to-indigo-600" />
+          <div className="absolute left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#8B7CF6] to-[#232329]" />
           <div className="space-y-10">
             {portfolioData.experience.map((item, idx) => (
               <div key={idx} className="exp-item relative flex gap-8">
                 <div className="relative z-20">
-                  <div className="w-4 h-4 bg-cyan-400 rounded-full mt-12 shadow-[0_0_20px_#22d3ee] exp-dot" />
+                  <div className="w-4 h-4 bg-[#8B7CF6] rounded-full mt-12 exp-dot" />
                 </div>
-                <div className="exp-content flex-1 rounded-[28px] border border-white/20 bg-white/10 backdrop-blur-xl p-8 hover:bg-white/[0.14] transition-all">
+                <div className="exp-content flex-1 rounded-[28px] border border-[#232329] bg-white/[0.015] backdrop-blur-xl p-8 hover:border-[#2E2E35] hover:bg-white/[0.025] transition-all">
                   <div className="grid md:grid-cols-[120px_1fr] gap-6">
                     <div className="text-4xl font-bold text-white font-mono">
                       {item.year}
@@ -114,10 +112,10 @@ export default function Experience() {
                       <h3 className="text-2xl sm:text-3xl font-bold text-white">
                         {item.role}
                       </h3>
-                      <p className="text-gray-300 mt-4 leading-relaxed">
+                      <p className="text-[#A1A1AA] mt-4 leading-relaxed">
                         {item.desc}
                       </p>
-                      <div className="mt-4 text-cyan-300 font-medium font-mono text-sm">
+                      <div className="mt-4 text-[#B8ADFF] font-medium font-mono text-sm">
                         {item.stack}
                       </div>
                     </div>

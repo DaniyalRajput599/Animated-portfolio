@@ -53,8 +53,8 @@ export default function Navbar() {
         ? 'flex items-center justify-between rounded-full border px-4 py-3 text-sm font-semibold transition-colors'
         : 'rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors';
       const activeClass = isActive
-        ? 'liquid-glass-active text-white'
-        : 'border-transparent text-slate-400 hover:border-white/10 hover:bg-white/5 hover:text-white';
+        ? 'liquid-glass-active text-[#B8ADFF]'
+        : 'border-transparent text-[#A1A1AA] hover:border-[#2E2E35] hover:bg-white/[0.04] hover:text-white';
 
       return (
         <a
@@ -65,7 +65,7 @@ export default function Navbar() {
           className={`${baseClass} ${activeClass}`}
         >
           <span>{label}</span>
-          {mobile && <ArrowUpRight className="h-4 w-4 text-cyan-300" />}
+          {mobile && <ArrowUpRight className="h-4 w-4 text-[#8B7CF6]" />}
         </a>
       );
     });
@@ -79,7 +79,7 @@ export default function Navbar() {
             onClick={() => handleNavigation('services')}
             className="flex min-w-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-3"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan-300/30 bg-[#0b1830]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#2E2E35] bg-[#101013]">
               <img src={logoUrl} alt={`${portfolioData.personal.name} logo`} style={logoStyle} className="h-full w-full object-contain" />
             </span>
             <span className="truncate text-sm font-bold tracking-wide text-white">
@@ -93,7 +93,7 @@ export default function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-white/[0.14] hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#232329] bg-white/[0.015] text-[#A1A1AA] transition hover:border-[#2E2E35] hover:bg-white/[0.04] hover:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -107,7 +107,7 @@ export default function Navbar() {
             href="#services"
             onClick={() => handleNavigation('services')}
             aria-label={`${portfolioData.personal.name} home`}
-            className="mr-1 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan-300/30 bg-[#0b1830] p-1 transition hover:scale-105"
+            className="mr-1 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#2E2E35] bg-[#101013] p-1 transition hover:scale-105"
           >
             <img src={logoUrl} alt="" style={logoStyle} className="h-full w-full object-contain" />
           </a>
@@ -125,7 +125,7 @@ export default function Navbar() {
             <a
               href={portfolioData.personal.resumeUrl}
               download
-              className="mt-1 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-300 to-indigo-400 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-950 transition hover:brightness-110"
+              className="mt-1 flex items-center justify-center gap-2 rounded-full bg-[#F4F4F5] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-white"
             >
               <FileDown className="h-4 w-4" />
               <span>Download CV</span>

@@ -41,14 +41,14 @@ export default function About() {
   };
 
   return (
-    <div id="about" className="bg-[#01010D]">
+    <div id="about">
       <div className="min-h-screen flex flex-col gap-10 lg:flex-row items-center justify-center px-4 sm:px-8 md:px-12 py-20 text-white overflow-hidden max-w-7xl mx-auto">
         {/* Left: 3D Interactive Tilt Photo Card */}
         <div
           ref={photoCardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="w-full max-w-[280px] sm:max-w-[340px] md:max-w-md aspect-[9/12] rounded-[24px] overflow-hidden flex-shrink-0 border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.5)] cursor-pointer mx-auto"
+          className="w-full max-w-[280px] sm:max-w-[340px] md:max-w-md aspect-[9/12] rounded-[24px] overflow-hidden flex-shrink-0 border border-[#232329] shadow-[0_20px_60px_rgba(0,0,0,0.5)] cursor-pointer mx-auto"
           style={{ transformStyle: 'preserve-3d' }}
         >
           <img
@@ -64,7 +64,7 @@ export default function About() {
             {portfolioData.about.heading}
           </h1>
 
-          <div className="space-y-4 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-white/80">
+          <div className="space-y-4 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-[#A1A1AA]">
             {portfolioData.about.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -78,27 +78,27 @@ export default function About() {
                 onMouseEnter={(e) =>
                   gsap.to(e.currentTarget, {
                     scale: 1.04,
-                    backgroundColor: 'rgba(0, 187, 255, 0.2)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
                     duration: 0.3
                   })
                 }
                 onMouseLeave={(e) =>
                   gsap.to(e.currentTarget, {
                     scale: 1,
-                    backgroundColor: 'rgba(123, 0, 255, 0.1)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.015)',
                     duration: 0.3
                   })
                 }
                 className="stat-card p-6 rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300"
                 style={{
-                  backgroundColor: 'rgba(123, 0, 255, 0.1)',
-                  border: '1px solid rgba(255,255,255,0.08)'
+                  backgroundColor: 'rgba(255, 255, 255, 0.015)',
+                  border: '1px solid #232329'
                 }}
               >
                 <div className="text-4xl sm:text-5xl font-extrabold text-white">
                   {stat.number}
                 </div>
-                <div className="text-xs sm:text-sm text-slate-400 mt-2 font-mono uppercase tracking-wider">
+                <div className="text-xs sm:text-sm text-[#71717A] mt-2 font-mono uppercase tracking-wider">
                   {stat.label}
                 </div>
               </div>
@@ -110,7 +110,7 @@ export default function About() {
             {portfolioData.about.skillsPills.map((skill, idx) => (
               <span
                 key={idx}
-                className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white/5 border border-white/10"
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white/[0.015] border border-[#232329]"
                 style={{ color: skill.color }}
               >
                 {skill.name}

@@ -29,44 +29,66 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#01010D] text-white min-h-screen relative overflow-x-clip selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Preloader Welcome Animation */}
-      <Preloader />
+    <div className="relative isolate min-h-screen overflow-x-clip bg-[#09090B] text-[#FAFAFA] selection:bg-violet-500/30 selection:text-[#B8ADFF]">
+      <div className="site-background" aria-hidden="true">
+  {/* Ek ek shine karne wale stars */}
+  <span className="shine-star" style={{ top: '12%', left: '18%', animationDelay: '0s' }} />
+  <span className="shine-star" style={{ top: '28%', left: '72%', animationDelay: '1.4s' }} />
+  <span className="shine-star" style={{ top: '45%', left: '38%', animationDelay: '2.8s' }} />
+  <span className="shine-star" style={{ top: '60%', left: '85%', animationDelay: '0.7s' }} />
+  <span className="shine-star" style={{ top: '75%', left: '12%', animationDelay: '3.6s' }} />
+  <span className="shine-star" style={{ top: '18%', left: '55%', animationDelay: '4.3s' }} />
+  <span className="shine-star" style={{ top: '85%', left: '62%', animationDelay: '2.1s' }} />
+  <span className="shine-star" style={{ top: '38%', left: '8%', animationDelay: '5s' }} />
 
-      {/* Floating Pill Glass Navbar */}
-      <Navbar />
+  {/* Tootte hue taare — 7 jagah se */}
+  <span className="shooting-star" style={{ top: '8%', left: '85%', animationDelay: '0s', animationDuration: '8s' }} />
+  <span className="shooting-star" style={{ top: '20%', left: '65%', animationDelay: '2.5s', animationDuration: '9s' }} />
+  <span className="shooting-star" style={{ top: '5%', left: '45%', animationDelay: '4.8s', animationDuration: '7.5s' }} />
+  <span className="shooting-star" style={{ top: '35%', left: '95%', animationDelay: '6.2s', animationDuration: '10s' }} />
+  <span className="shooting-star" style={{ top: '50%', left: '75%', animationDelay: '1.6s', animationDuration: '8.5s' }} />
+  <span className="shooting-star" style={{ top: '15%', left: '30%', animationDelay: '7.4s', animationDuration: '9.5s' }} />
+  <span className="shooting-star" style={{ top: '65%', left: '90%', animationDelay: '3.9s', animationDuration: '11s' }} />
+</div>
+      <div className="relative z-10">
+        {/* Preloader Welcome Animation */}
+        <Preloader />
 
-      {/* Intro and hanging workspace card */}
-      <Hero />
+        {/* Floating Pill Glass Navbar */}
+        <Navbar />
 
-      {/* Featured project gallery */}
-      <ShowcaseCarousel onSelectProject={handleSelectProject} />
+        {/* Intro and hanging workspace card */}
+        <Hero />
 
-      {/* 4. About Me with 3D Tilt Card & Metrics */}
-      <About />
+        {/* Featured project gallery */}
+        <ShowcaseCarousel onSelectProject={handleSelectProject} />
 
-      {/* Career timeline */}
-      <Experience />
+        {/* 4. About Me with 3D Tilt Card & Metrics */}
+        <About />
 
-      {/* Project cards */}
-      <Projects />
+        {/* Career timeline */}
+        <Experience />
 
-      {/* Skills */}
-      <Skills />
+        {/* Project cards */}
+        <Projects />
 
-      {/* 8. Floating Obsidian Footer on Off-White Canvas */}
-      <Footer />
+        {/* Skills */}
+        <Skills />
 
-      {/* Portfolio footer */}
-      <PortfolioFooter />
+        {/* 8. Floating Obsidian Footer on Off-White Canvas */}
+        <Footer />
 
-      {/* Interactive Project Detail Modal */}
-      {modalProject && (
-        <ProjectModal
-          project={modalProject}
-          onClose={() => setModalProject(null)}
-        />
-      )}
+        {/* Portfolio footer */}
+        <PortfolioFooter />
+
+        {/* Interactive Project Detail Modal */}
+        {modalProject && (
+          <ProjectModal
+            project={modalProject}
+            onClose={() => setModalProject(null)}
+          />
+        )}
+      </div>
     </div>
   );
 }

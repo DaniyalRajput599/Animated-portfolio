@@ -32,12 +32,12 @@ export default function Preloader() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-[9999] bg-[#050510] text-white flex items-center justify-center overflow-hidden"
+      className="fixed inset-0 z-[9999] bg-[#09090B] text-[#FAFAFA] flex items-center justify-center overflow-hidden"
     >
       <div className="text-center px-4">
         <h2
           ref={subRef}
-          className="text-sm sm:text-base md:text-lg tracking-[0.25em] text-white/60 mb-4 uppercase font-mono"
+          className="text-sm sm:text-base md:text-lg tracking-[0.25em] text-[#71717A] mb-4 uppercase font-mono"
         >
           Welcome to my Portfolio
         </h2>
@@ -47,7 +47,7 @@ export default function Preloader() {
           style={{ maxWidth: '90vw', margin: '0 auto' }}
         >
           PORTFOLI
-          <span ref={portalRef} className="inline-block text-purple-500 origin-center">
+          <span ref={portalRef} className="inline-block text-[#7d6ced] origin-center">
             O
           </span>
         </h1>

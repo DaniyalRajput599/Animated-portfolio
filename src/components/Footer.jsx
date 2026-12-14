@@ -59,7 +59,7 @@ export default function Footer() {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        background: '#f5f5f5',
+        background: 'transparent',
         padding: '40px'
       }}
     >
@@ -72,7 +72,7 @@ export default function Footer() {
           gsap.to(cardRef.current, { scale: 1, y: 0, duration: 0.4, ease: 'power3.out' })
         }
         style={{
-          background: '#0b0f19',
+          background: 'transparent',
           width: '100%',
           maxWidth: '1100px',
           padding: '50px',
@@ -82,19 +82,19 @@ export default function Footer() {
           justifyContent: 'space-between',
           gap: '36px',
           borderRadius: '24px',
-          boxShadow: '0 30px 80px rgba(0,0,0,0.4)'
+          border: '1px solid #232329'
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '36px' }}>
           <div style={{ maxWidth: '100%' }}>
             <h2 style={{ fontSize: '3.2rem', fontWeight: 800, lineHeight: '1.1', textTransform: 'uppercase', margin: 0 }}>
               LET’S BUILD <br />
-              <span style={{ display: 'block', fontFamily: 'serif', fontStyle: 'italic', margin: '10px 0', color: '#818cf8' }}>
+              <span style={{ display: 'block', fontFamily: 'serif', fontStyle: 'italic', margin: '10px 0', color: '#B8ADFF' }}>
                 SOMETHING
               </span>
               UNREAL
             </h2>
-            <p style={{ marginTop: '20px', color: '#9ca3af', fontSize: '1rem', maxWidth: '340px' }}>
+            <p style={{ marginTop: '20px', color: '#A1A1AA', fontSize: '1rem', maxWidth: '340px' }}>
               {portfolioData.personal.status}
             </p>
           </div>
@@ -113,14 +113,14 @@ export default function Footer() {
                   textDecoration: 'none',
                   color: 'white',
                   fontWeight: 700,
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  border: '1px solid #232329',
                   borderRadius: '10px',
-                  background: 'rgba(255,255,255,0.04)',
+                  background: 'rgba(255,255,255,0.015)',
                   cursor: 'pointer',
                   flex: '1 1 auto',
                   transition: 'all 0.3s'
                 }}
-                className="hover:bg-white/10 hover:border-white"
+                className="hover:bg-white/[0.04] hover:border-[#2E2E35]"
               >
                 {soc.name}
               </a>
@@ -129,11 +129,11 @@ export default function Footer() {
         </div>
 
         <div>
-          <div style={{ fontSize: '0.75rem', letterSpacing: '2px', color: '#64748b', textTransform: 'uppercase', marginBottom: '16px' }}>
+          <div style={{ fontSize: '0.75rem', letterSpacing: '2px', color: '#71717A', textTransform: 'uppercase', marginBottom: '16px' }}>
             Send a message
           </div>
           <form onSubmit={handleContactSubmit} style={{ display: 'grid', gap: '14px' }}>
-            <label style={{ display: 'grid', gap: '7px', color: '#cbd5e1', fontSize: '0.85rem' }}>
+            <label style={{ display: 'grid', gap: '7px', color: '#A1A1AA', fontSize: '0.85rem' }}>
               Your name
               <input
                 type="text"
@@ -144,10 +144,10 @@ export default function Footer() {
                 minLength={2}
                 maxLength={100}
                 autoComplete="name"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
+                className="w-full rounded-xl border border-[#232329] bg-white/[0.03] px-4 py-3 text-white outline-none transition focus:border-[rgba(139,124,246,0.6)]"
               />
             </label>
-            <label style={{ display: 'grid', gap: '7px', color: '#cbd5e1', fontSize: '0.85rem' }}>
+            <label style={{ display: 'grid', gap: '7px', color: '#A1A1AA', fontSize: '0.85rem' }}>
               Your email
               <input
                 type="email"
@@ -157,10 +157,10 @@ export default function Footer() {
                 required
                 maxLength={254}
                 autoComplete="email"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
+                className="w-full rounded-xl border border-[#232329] bg-white/[0.03] px-4 py-3 text-white outline-none transition focus:border-[rgba(139,124,246,0.6)]"
               />
             </label>
-            <label style={{ display: 'grid', gap: '7px', color: '#cbd5e1', fontSize: '0.85rem' }}>
+            <label style={{ display: 'grid', gap: '7px', color: '#A1A1AA', fontSize: '0.85rem' }}>
               Message
               <textarea
                 name="message"
@@ -170,7 +170,7 @@ export default function Footer() {
                 minLength={10}
                 maxLength={5000}
                 rows={4}
-                className="w-full resize-y rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-cyan-400"
+                className="w-full resize-y rounded-xl border border-[#232329] bg-white/[0.03] px-4 py-3 text-white outline-none transition focus:border-[rgba(139,124,246,0.6)]"
               />
             </label>
             <div aria-hidden="true" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}>
@@ -189,7 +189,7 @@ export default function Footer() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-fit rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-fit rounded-xl bg-[#F4F4F5] px-5 py-3 text-sm font-bold text-[#09090B] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Sending...' : 'Send message'}
             </button>
@@ -205,7 +205,7 @@ export default function Footer() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div style={{ fontSize: '0.75rem', letterSpacing: '2px', color: '#64748b', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', letterSpacing: '2px', color: '#71717A', textTransform: 'uppercase' }}>
             Secure Connection Channel
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
@@ -214,10 +214,10 @@ export default function Footer() {
               style={{
                 fontSize: 'clamp(1.4rem, 3.5vw, 2.2rem)',
                 fontWeight: 700,
-                color: 'white',
+                color: '#FAFAFA',
                 textDecoration: 'none'
               }}
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-[#8B7CF6] transition-colors"
             >
               {portfolioData.personal.email}
             </a>
@@ -226,7 +226,7 @@ export default function Footer() {
               className={`px-5 py-2.5 rounded-xl border text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 ${
                 copied
                   ? 'border-emerald-400 text-emerald-400 bg-emerald-500/10'
-                  : 'border-white/20 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white'
+                  : 'border-[#232329] bg-white/[0.015] hover:bg-white/[0.04] hover:border-[#2E2E35] text-[#A1A1AA] hover:text-white'
               }`}
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}

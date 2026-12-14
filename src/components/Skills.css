@@ -2,8 +2,8 @@
   --skills-ease: cubic-bezier(0.22, 1, 0.36, 1);
   overflow-x: clip;
   padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 6vw, 6rem);
-  background: #01010d;
-  color: #f8fafc;
+  background: transparent;
+  color: #fafafa;
 }
 
 .skills-section-inner {
@@ -16,7 +16,7 @@
   align-items: center;
   gap: 0.65rem;
   margin: 0 0 2rem;
-  color: #94a3b8;
+  color: #b8adff;
   font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
@@ -24,7 +24,7 @@
 }
 
 .skills-eyebrow span {
-  color: #38bdf8;
+  color: #8b7cf6;
   font-size: 1.15rem;
   line-height: 1;
 }
@@ -55,7 +55,7 @@
 
 .skills-heading-word {
   display: inline-block;
-  color: #f8fafc;
+  color: #fafafa;
   opacity: 0;
   transform: translateY(28px) rotate(-2deg);
   transition:
@@ -70,7 +70,7 @@
 }
 
 .skills-heading-ship {
-  color: #38bdf8;
+  color: #b8adff;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.06em;
   font-style: italic;
@@ -80,18 +80,18 @@
 }
 
 .skills-heading-muted {
-  color: #94a3b8;
+  color: #71717a;
 }
 
 .skills-heading-muted .skills-heading-word {
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 
 .skills-intro-copy {
   max-width: 22rem;
   justify-self: end;
   margin: 0 0 0.45rem;
-  color: #94a3b8;
+  color: #a1a1aa;
   font-size: clamp(1rem, 1.2vw, 1.0625rem);
   line-height: 1.65;
   opacity: 0;
@@ -109,11 +109,11 @@
 
 .skills-heading-divider,
 .skills-group {
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #232329;
 }
 
 .skills-groups {
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid #232329;
 }
 
 .skills-group {
@@ -141,7 +141,7 @@
 .skills-group-number {
   display: block;
   margin-bottom: 0.8rem;
-  color: #38bdf8;
+  color: #8b7cf6;
   font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
   font-size: 0.875rem;
   letter-spacing: 0.12em;
@@ -149,7 +149,7 @@
 
 .skills-group-label h3 {
   margin: 0;
-  color: #f8fafc;
+  color: #fafafa;
   font-family: 'Arial Black', Impact, 'Helvetica Neue', sans-serif;
   font-size: clamp(1.75rem, 2.4vw, 2rem);
   font-weight: 900;
@@ -160,7 +160,7 @@
 .skills-group-label p {
   max-width: 19rem;
   margin: 0.8rem 0 0;
-  color: #94a3b8;
+  color: #a1a1aa;
   font-size: 0.95rem;
   line-height: 1.55;
 }
@@ -179,11 +179,10 @@
   gap: 0.65rem;
   padding: 0 0.75rem;
   overflow: hidden;
-  border: 1px solid #1e293b;
+  border: 1px solid #232329;
   border-radius: 1rem;
-  background: #050816;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
-  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.015);
+  color: #fafafa;
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -206,7 +205,7 @@
 }
 
 .skills-tool:focus-visible {
-  outline: 2px solid #7dd3fc;
+  outline: 2px solid #8b7cf6;
   outline-offset: 3px;
 }
 
@@ -354,10 +353,10 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0 1rem;
-  border: 1px solid #1e293b;
+  border: 1px solid #232329;
   border-radius: 999px;
-  background: #050816;
-  color: #f8fafc;
+  background: #101013;
+  color: #fafafa;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
@@ -390,7 +389,7 @@
 .skills-marquee-icon--mono .skills-icon-js,
 .skills-marquee-icon--mono .skills-icon-ts,
 .skills-marquee-icon--mono .skills-icon-ejs {
-  fill: #38bdf8 !important;
+  fill: #8b7cf6 !important;
 }
 
 .skills-marquee-icon--mono .skills-marquee-mark-bg {
@@ -398,7 +397,7 @@
 }
 
 .skills-marquee-icon--mono .skills-marquee-mark-glyph {
-  fill: #38bdf8 !important;
+  fill: #8b7cf6 !important;
 }
 
 .skills-marquee-icon--mono.skills-icon-next circle,
@@ -415,8 +414,8 @@
 .skills-marquee-icon--mono.skills-icon-fastapi path,
 .skills-marquee-icon--mono.skills-icon-git path:not(:first-child),
 .skills-marquee-icon--mono.skills-icon-git circle {
-  fill: #38bdf8 !important;
-  stroke: #38bdf8 !important;
+  fill: #8b7cf6 !important;
+  stroke: #8b7cf6 !important;
 }
 
 .skills-marquee-icon--mono.skills-icon-git path:first-child {
@@ -424,12 +423,12 @@
 }
 
 .skills-marquee-icon--mono.skills-icon-ejs text {
-  fill: #38bdf8 !important;
+  fill: #8b7cf6 !important;
 }
 
 .skills-marquee-cyan .skills-marquee-chip {
-  border-color: #38bdf8;
-  background: #38bdf8;
+  border-color: #8b7cf6;
+  background: #8b7cf6;
   color: #01010d;
 }
 
@@ -479,8 +478,8 @@
 }
 
 .skills-cursor--marquee .skills-cursor-disc {
-  border-color: #38bdf8;
-  background: #38bdf8;
+  border-color: #8b7cf6;
+  background: #8b7cf6;
   mix-blend-mode: normal;
   transform: translate(-50%, -50%) scale(1.333333);
 }
