@@ -24,7 +24,7 @@ export const portfolioData = {
     poster: `${import.meta.env.BASE_URL}images/daniyal-portfolio-poster.webp`,
     backPoster: `${import.meta.env.BASE_URL}images/daniyal-gct-bhakkar-card.webp`,
     workspaceHero: imagePath("workspace-hero.svg"),
-    resumeUrl: "/resume.pdf",
+    resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
   },
 
   socials: [
@@ -36,8 +36,8 @@ export const portfolioData = {
     },
     {
       name: "GitHub",
-      url: "https://github.com",
-      label: "github.com/daniyalmustafa",
+      url: "https://github.com/daniyalrajput599",
+      label: "github.com/daniyalrajput599",
     },
   ],
 
