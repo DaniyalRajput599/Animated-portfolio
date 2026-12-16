@@ -5,17 +5,17 @@ export const portfolioData = {
     firstName: "Daniyal",
     lastName: "Mustafa",
     name: "Daniyal Mustafa",
-    title: "Front-End Web Designer & UI/UX Designer",
-    roles: ["CREATIVE DEVELOPER", "FULL STACK DEVELOPER", "UI UX DESIGNER"],
+    title: "Full Stack Developer (MERN Stack)",
+    roles: ["FULL STACK DEVELOPER", "MERN STACK DEVELOPER", "UI/UX DESIGNER"],
     kicker:
-      "HELLO — MY NAME IS DANIYAL_Mustafa — CREATIVE DEVELOPER|FULL STACK DEVELOPERUI |UX DESIGNER",
+      "HELLO — MY NAME IS DANIYAL MUSTAFA — FULL STACK DEVELOPER (MERN STACK)",
     headlineLine1: "HI I'M",
     headlineLine2: "DANIYAL",
     subheadlineLines: [
-      "Building premium AI systems,",
-      "immersive interfaces,",
-      "and high-performance environments",
-      "that feel alive.",
+      "Full Stack Developer building",
+      "complete web applications with",
+      "the MERN stack — clean code,",
+      "smooth interfaces, real results.",
     ],
     email: "danyalr733@gmail.com",
     phone: "+923467584980",
@@ -32,7 +32,7 @@ export const portfolioData = {
     {
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/daniyal-mustafa-519129403/",
-      label: "linkedin.com/in/daniyalmustafa",
+      label: "linkedin.com/in/daniyal-mustafa",
     },
     {
       name: "GitHub",
@@ -61,8 +61,8 @@ export const portfolioData = {
   about: {
     heading: "About Me",
     paragraphs: [
-      "Hello, I'm Daniyal Mustafa — a Front-End Web Designer & UI/UX Designer. I craft modern, responsive, and visually engaging digital experiences that combine clean design with powerful functionality.",
-      "With a strong focus on user-centered design, performance, and seamless interactions, I build websites that not only look exceptional but also deliver intuitive navigation and meaningful results.",
+      "Hello, I'm Daniyal Mustafa — a Full Stack Developer specialising in the MERN stack (MongoDB, Express, React, Node.js). I build complete web applications from database to interface: fast, responsive, and designed around the people who use them.",
+      "Alongside my studies, I keep learning new tools and technologies so every project I ship is better than the last. Clean code, honest communication, and work that actually solves the problem — that is how I build.",
     ],
     stats: [
       { number: "5+", label: "Experience" },
@@ -81,27 +81,27 @@ export const portfolioData = {
   experience: [
     {
       year: "2026",
-      role: "AI Engineer & Full Stack Developer",
-      desc: "Built AI-powered applications, automation systems, and scalable backend services using React and FastAPI.",
-      stack: "React • FastAPI • AI APIs • GSAP",
+      role: "Full Stack Developer (MERN Stack)",
+      desc: "Building complete web applications with MongoDB, Express, React and Node.js — from database design and APIs to polished, animated interfaces.",
+      stack: "MongoDB • Express • React • Node.js • GSAP",
     },
     {
       year: "2025",
       role: "UI/UX Designer & Frontend Developer",
-      desc: "Designed modern interfaces with focus on simplicity, usability and smooth user experience.",
+      desc: "Designed modern interfaces with a focus on simplicity, usability and a smooth user experience.",
       stack: "Figma • UI/UX • Frontend • GSAP",
     },
     {
       year: "2024",
       role: "Learning & Experimentation",
-      desc: "Just learning and experimenting with new technologies, frameworks, and design patterns to stay ahead in the field.",
-      stack: "HTML  • CSS • JavaScript • React • GSAP",
+      desc: "Learning and experimenting with new technologies, frameworks, and design patterns to stay ahead in the field.",
+      stack: "HTML • CSS • JavaScript • React • GSAP",
     },
     {
       year: "2023",
-      role: "Just started my career as a Front-End Web Designer & UI/UX Designer",
-      desc: "Started my career as a Front-End Web Designer & UI/UX Designer, focusing on creating visually appealing and user-friendly web applications.",
-      stack: "Mern stack • React • Tailwind CSS • GSAP",
+      role: "Started as a Front-End Web Designer",
+      desc: "Began my journey as a Front-End Web Designer & UI/UX Designer, creating visually appealing and user-friendly web applications.",
+      stack: "MERN Stack • React • Tailwind CSS • GSAP",
     },
   ],
 
