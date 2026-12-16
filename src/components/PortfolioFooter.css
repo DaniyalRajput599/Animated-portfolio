@@ -15,7 +15,7 @@
   overflow: visible;
   padding: clamp(5rem, 11vw, 10rem) clamp(1.25rem, 6vw, 6rem) 2rem;
   isolation: isolate;
-  background: var(--footer-bg);
+  background: transparent;
   color: var(--footer-white);
 }
 
@@ -364,7 +364,7 @@
   overflow: visible;
   white-space: nowrap;
   font-family: Impact, 'Arial Narrow', 'Helvetica Neue', sans-serif;
-  font-size: clamp(4.5rem, 12.5vw, 11.875rem);
+  font-size: clamp(2.4rem, 9.2vw, 10.5rem);
   font-weight: 900;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -556,7 +556,7 @@
   }
 
   .portfolio-footer-name {
-    font-size: clamp(2.1rem, 11.8vw, 4rem);
+    font-size: clamp(1.9rem, 10.8vw, 4rem);
     letter-spacing: -0.035em;
   }
 
