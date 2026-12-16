@@ -7,29 +7,38 @@ export const portfolioData = {
     name: "Daniyal Mustafa",
     title: "Front-End Web Designer & UI/UX Designer",
     roles: ["CREATIVE DEVELOPER", "FULL STACK DEVELOPER", "UI UX DESIGNER"],
-    kicker: "HELLO — MY NAME IS DANIYAL_Mustafa — CREATIVE DEVELOPER|FULL STACK DEVELOPERUI |UX DESIGNER",
+    kicker:
+      "HELLO — MY NAME IS DANIYAL_Mustafa — CREATIVE DEVELOPER|FULL STACK DEVELOPERUI |UX DESIGNER",
     headlineLine1: "HI I'M",
     headlineLine2: "DANIYAL",
     subheadlineLines: [
       "Building premium AI systems,",
       "immersive interfaces,",
       "and high-performance environments",
-      "that feel alive."
+      "that feel alive.",
     ],
     email: "danyalr733@gmail.com",
     phone: "+923467584980",
     status: "Available for freelance & full-time opportunities",
     avatar: imagePath("about-pic.jpg"),
-    poster: imagePath("daniyal-portfolio-poster.webp"),
-    backPoster: imagePath("daniyal-portfolio-back-poster.webp"),
+    poster: `${import.meta.env.BASE_URL}images/daniyal-portfolio-poster.webp`,
+    backPoster: `${import.meta.env.BASE_URL}images/daniyal-gct-bhakkar-card.webp`,
     workspaceHero: imagePath("workspace-hero.svg"),
-    resumeUrl: "/resume.pdf"
+    resumeUrl: "/resume.pdf",
   },
 
   socials: [
     { name: "Call Me", url: "tel:+923467584980", label: "+92 346 758 4980" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/daniyal-mustafa-519129403/", label: "linkedin.com/in/daniyalmustafa" },
-    { name: "GitHub", url: "https://github.com", label: "github.com/daniyalmustafa" }
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/daniyal-mustafa-519129403/",
+      label: "linkedin.com/in/daniyalmustafa",
+    },
+    {
+      name: "GitHub",
+      url: "https://github.com",
+      label: "github.com/daniyalmustafa",
+    },
   ],
 
   carouselImages: {
@@ -38,35 +47,35 @@ export const portfolioData = {
       imagePath("project-02.svg"),
       imagePath("project-03.svg"),
       imagePath("project-04.svg"),
-      imagePath("workspace-hero.svg")
+      imagePath("workspace-hero.svg"),
     ],
     row2: [
       imagePath("project-04.svg"),
       imagePath("project-03.svg"),
       imagePath("project-02.svg"),
       imagePath("project-01.svg"),
-      imagePath("workspace-hero.svg")
-    ]
+      imagePath("workspace-hero.svg"),
+    ],
   },
 
   about: {
     heading: "About Me",
     paragraphs: [
       "Hello, I'm Daniyal Mustafa — a Front-End Web Designer & UI/UX Designer. I craft modern, responsive, and visually engaging digital experiences that combine clean design with powerful functionality.",
-      "With a strong focus on user-centered design, performance, and seamless interactions, I build websites that not only look exceptional but also deliver intuitive navigation and meaningful results."
+      "With a strong focus on user-centered design, performance, and seamless interactions, I build websites that not only look exceptional but also deliver intuitive navigation and meaningful results.",
     ],
     stats: [
       { number: "5+", label: "Experience" },
       { number: "7+", label: "Projects" },
-      { number: "4+", label: "Happy Clients" }
+      { number: "4+", label: "Happy Clients" },
     ],
     skillsPills: [
       { name: "Figma", color: "#A259FF" },
       { name: "React", color: "#61DBFB" },
       { name: "JavaScript", color: "#F7DF1E" },
       { name: "GSAP", color: "#88CE02" },
-      { name: "UI/UX", color: "#FFFFFF" }
-    ]
+      { name: "UI/UX", color: "#FFFFFF" },
+    ],
   },
 
   experience: [
@@ -74,26 +83,26 @@ export const portfolioData = {
       year: "2026",
       role: "AI Engineer & Full Stack Developer",
       desc: "Built AI-powered applications, automation systems, and scalable backend services using React and FastAPI.",
-      stack: "React • FastAPI • AI APIs • GSAP"
+      stack: "React • FastAPI • AI APIs • GSAP",
     },
     {
       year: "2025",
       role: "UI/UX Designer & Frontend Developer",
       desc: "Designed modern interfaces with focus on simplicity, usability and smooth user experience.",
-      stack: "Figma • UI/UX • Frontend • GSAP"
+      stack: "Figma • UI/UX • Frontend • GSAP",
     },
     {
       year: "2024",
       role: "Learning & Experimentation",
       desc: "Just learning and experimenting with new technologies, frameworks, and design patterns to stay ahead in the field.",
-      stack: "HTML  • CSS • JavaScript • React • GSAP"
+      stack: "HTML  • CSS • JavaScript • React • GSAP",
     },
     {
       year: "2023",
       role: "Just started my career as a Front-End Web Designer & UI/UX Designer",
       desc: "Started my career as a Front-End Web Designer & UI/UX Designer, focusing on creating visually appealing and user-friendly web applications.",
-      stack: "Mern stack • React • Tailwind CSS • GSAP"
-    }
+      stack: "Mern stack • React • Tailwind CSS • GSAP",
+    },
   ],
 
   projects: [
@@ -108,9 +117,13 @@ export const portfolioData = {
         "Interactive 3D product inspection and dynamic lighting",
         "Optimistic UI checkout flow with real-time tax calculation",
         "Sub-100ms page transitions with ScrollTrigger coordination",
-        "Fully responsive layout supporting touch and trackpad gestures"
+        "Fully responsive layout supporting touch and trackpad gestures",
       ],
-      metrics: { "Conversion Boost": "+38%", "Load Time": "0.6s", "Lighthouse": "99/100" }
+      metrics: {
+        "Conversion Boost": "+38%",
+        "Load Time": "0.6s",
+        Lighthouse: "99/100",
+      },
     },
     {
       id: "02",
@@ -123,14 +136,19 @@ export const portfolioData = {
         "Real-time botanical classification pipeline with <12ms latency",
         "Audio-reactive ambient visualizer synchronized with user scrolling",
         "Parametric SVG nature visualizations rendered at 60 FPS",
-        "Comprehensive brand book & interactive design token repository"
+        "Comprehensive brand book & interactive design token repository",
       ],
-      metrics: { "Classification Accuracy": "99.4%", "Samples Analyzed": "4.2M+", "Avg Session": "4m 12s" }
+      metrics: {
+        "Classification Accuracy": "99.4%",
+        "Samples Analyzed": "4.2M+",
+        "Avg Session": "4m 12s",
+      },
     },
     {
       id: "03",
       title: "Cinematic Studio",
-      tagline: "IT'S the creative studio website with cinematic storytelling experience.",
+      tagline:
+        "IT'S the creative studio website with cinematic storytelling experience.",
       desc: "Creative studio website with cinematic storytelling experience.",
       image: imagePath("project-03.svg"),
       tags: ["React", "GSAP ScrollTrigger", "Tailwind CSS", "Lenis", "Figma"],
@@ -138,9 +156,13 @@ export const portfolioData = {
         "ready to use cinematic storytelling framework with scroll-driven narrative",
         "Custom magnetic cursor interactions with context-aware previews",
         "most advanced scroll-triggered animations and transitions",
-        "Recipient of multiple international CSS and FWA web awards"
+        "Recipient of multiple international CSS and FWA web awards",
       ],
-      metrics: { "Industry Awards": "3x FWA", "Scroll Completion": "89%", "Client Retention": "100%" }
+      metrics: {
+        "Industry Awards": "3x FWA",
+        "Scroll Completion": "89%",
+        "Client Retention": "100%",
+      },
     },
     {
       id: "04",
@@ -153,15 +175,32 @@ export const portfolioData = {
         "Low-latency streaming token inference with syntax highlighted diffs",
         "Interactive agent node graph visualization with auto-layout",
         "Sandboxed code execution environment with live console telemetry",
-        "Granular token cost tracking and latency telemetry instrumentation"
+        "Granular token cost tracking and latency telemetry instrumentation",
       ],
-      metrics: { "Throughput": "100k tok/s", "Latency": "14ms", "System Uptime": "99.98%" }
-    }
+      metrics: {
+        Throughput: "100k tok/s",
+        Latency: "14ms",
+        "System Uptime": "99.98%",
+      },
+    },
   ],
 
   skills: [
-    "HTML", "CSS", "JavaScript", "React",
-    "GSAP", "Figma", "Node", "Next",
-    "Express", "EJS", "SQL", "Frontend","UI/UX", "Tailwind CSS", "Zustand", "FastAPI"
-  ]
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "GSAP",
+    "Figma",
+    "Node",
+    "Next",
+    "Express",
+    "EJS",
+    "SQL",
+    "Frontend",
+    "UI/UX",
+    "Tailwind CSS",
+    "Zustand",
+    "FastAPI",
+  ],
 };
