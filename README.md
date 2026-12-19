@@ -115,3 +115,4 @@ now it's the turn to make the portfoliolo looks like to more intractive and beau
 hey baby ready to start for new animation and changings in portfolio
 how are you guys and where are you from i am from bhakkar and improve my skills and make theme more beautifuul and incridable 
 today we start to add new section in our portfolio .
+the changes after the more research and anylsisi i am add the fully my potential and replecant .
