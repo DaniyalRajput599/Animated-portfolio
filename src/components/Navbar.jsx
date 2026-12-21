@@ -31,27 +31,24 @@ function makeDisplacementMap(width, height, radius) {
   canvas.height = h;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(w, h);
-  const bevel = Math.min(18, h * 0.42); // thin lens edge, clear centre
-
+  const bevel = Math.min(18, h * 0.42);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const depth = -roundedRectSDF(x + 0.5, y + 0.5, w, h, r); // inside distance
+      const depth = -roundedRectSDF(x + 0.5, y + 0.5, w, h, r);
       let nx = 0, ny = 0, mag = 0;
       if (depth >= 0 && depth < bevel) {
-        // surface normal from SDF gradient
         const e = 1;
         const gx = roundedRectSDF(x + e, y, w, h, r) - roundedRectSDF(x - e, y, w, h, r);
         const gy = roundedRectSDF(x, y + e, w, h, r) - roundedRectSDF(x, y - e, w, h, r);
         const len = Math.hypot(gx, gy) || 1;
         nx = gx / len;
         ny = gy / len;
-        // cosine lens falloff: strongest at edge, zero at bevel end
         mag = Math.cos((depth / bevel) * (Math.PI / 2));
         mag = mag * mag;
       }
       const i = (y * w + x) * 4;
-      img.data[i] = 128 + 127 * mag * nx;     // R = x displacement
-      img.data[i + 1] = 128 + 127 * mag * ny; // G = y displacement
+      img.data[i] = 128 + 127 * mag * nx;
+      img.data[i + 1] = 128 + 127 * mag * ny;
       img.data[i + 2] = 128;
       img.data[i + 3] = 255;
     }
@@ -102,7 +99,6 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
               <feImage href={mapUrl} x="0" y="0" width={size.w} height={size.h}
                 preserveAspectRatio="none" result="map" />
             )}
-            {/* chromatic aberration: R/G/B bend by slightly different amounts */}
             <feDisplacementMap in="SourceGraphic" in2="map" scale="72"
               xChannelSelector="R" yChannelSelector="G" result="dispR" />
             <feColorMatrix in="dispR" type="matrix"
@@ -134,6 +130,7 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
 
 const glassStyles = `
 .liquid-glass{
+  --mx:50%;--my:50%;
   position:relative;
   background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(139,124,246,.10));
   border:1px solid rgba(255,255,255,.28);
@@ -145,30 +142,60 @@ const glassStyles = `
     inset 0 0 22px rgba(255,255,255,.10),
     0 14px 40px rgba(0,0,0,.42);
   isolation:isolate;
+  transition:transform .35s cubic-bezier(.22,1.4,.36,1), box-shadow .35s ease;
 }
+.liquid-glass:hover{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(255,255,255,.25),
+    inset 1.5px 0 0 rgba(255,255,255,.3),
+    inset -1.5px 0 0 rgba(255,255,255,.3),
+    inset 0 0 28px rgba(255,255,255,.16),
+    0 18px 48px rgba(0,0,0,.46);
+}
+.liquid-glass:active{transform:scale(.97,.93)}
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),
+    radial-gradient(140px 70px at var(--mx) var(--my),rgba(255,255,255,.34),rgba(255,255,255,0) 65%),
+    radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.34),rgba(255,255,255,0) 55%),
     linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%);
+  opacity:.75;transition:opacity .3s ease;
 }
+.liquid-glass:hover::before{opacity:1}
 .liquid-glass::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   box-shadow:inset 0 -10px 18px rgba(139,124,246,.16), inset 0 8px 14px rgba(255,255,255,.10);
 }
 .liquid-glass > *{position:relative;z-index:1}
+.glass-indicator{
+  position:absolute;top:6px;bottom:6px;left:0;z-index:0;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -6px 12px rgba(139,124,246,.22), 0 6px 18px rgba(0,0,0,.28);
+  transition:transform .5s cubic-bezier(.22,1.45,.36,1), width .5s cubic-bezier(.22,1.45,.36,1), opacity .25s ease;
+}
+.nav-link{transition:color .25s ease, transform .3s cubic-bezier(.22,1.4,.36,1)}
+.nav-link:hover{transform:translateY(-1px) scale(1.04)}
+.nav-link:active{transform:scale(.94)}
 @keyframes liquid-menu-in{
   from{opacity:0;transform:translateY(-10px) scale(.96)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 .liquid-menu{animation:liquid-menu-in .32s cubic-bezier(.22,1.4,.36,1)}
-@media (prefers-reduced-motion: reduce){.liquid-menu{animation:none}}
+@media (prefers-reduced-motion: reduce){
+  .liquid-menu{animation:none}
+  .glass-indicator,.nav-link,.liquid-glass{transition:none}
+}
 `;
 
 /* --------------------------------- Navbar --------------------------------- */
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('services');
+  const [indicator, setIndicator] = useState({ x: 0, w: 0, show: false });
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
 
   useEffect(() => {
     const sections = navigation
@@ -187,40 +214,77 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const moveIndicator = (id) => {
+    const nav = navRef.current;
+    const link = linkRefs.current[id];
+    if (!nav || !link) return;
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    setIndicator({ x: linkRect.left - navRect.left, w: linkRect.width, show: true });
+  };
+
+  useEffect(() => {
+    const t = setTimeout(() => moveIndicator(activeSection), 60);
+    return () => clearTimeout(t);
+  }, [activeSection]);
+
   const handleNavigation = (sectionId) => {
     setActiveSection(sectionId);
     setMobileOpen(false);
   };
 
-  const renderLinks = (mobile = false) =>
-    navigation.map(({ id, label }) => {
-      const isActive = activeSection === id;
-      const baseClass = mobile
-        ? 'flex items-center justify-between rounded-full border px-4 py-3 text-sm font-semibold transition-all'
-        : 'rounded-full border px-4 py-2.5 text-sm font-semibold transition-all';
-      const activeClass = isActive
-        ? 'border-white/30 bg-white/[0.16] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]'
-        : 'border-transparent text-[#E4E4E7] hover:border-white/15 hover:bg-white/[0.08] hover:text-white';
-      return (
-        <a
-          key={id}
-          href={`#${id}`}
-          onClick={() => handleNavigation(id)}
-          aria-current={isActive ? 'page' : undefined}
-          className={`${baseClass} ${activeClass}`}
-        >
-          <span>{label}</span>
-          {mobile && <ArrowUpRight className="h-4 w-4 text-[#B8ADFF]" />}
-        </a>
-      );
-    });
+  const trackGlint = (e) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
+
+  const renderDesktopLinks = () =>
+    navigation.map(({ id, label }) => (
+      <a
+        key={id}
+        ref={(el) => { linkRefs.current[id] = el; }}
+        href={`#${id}`}
+        onClick={() => handleNavigation(id)}
+        onMouseEnter={() => moveIndicator(id)}
+        onFocus={() => moveIndicator(id)}
+        aria-current={activeSection === id ? 'page' : undefined}
+        className={`nav-link rounded-full px-4 py-2.5 text-sm font-semibold ${
+          activeSection === id ? 'text-white' : 'text-[#E4E4E7] hover:text-white'
+        }`}
+      >
+        {label}
+      </a>
+    ));
+
+  const renderMobileLinks = () =>
+    navigation.map(({ id, label }) => (
+      <a
+        key={id}
+        href={`#${id}`}
+        onClick={() => handleNavigation(id)}
+        aria-current={activeSection === id ? 'page' : undefined}
+        className={`flex items-center justify-between rounded-full border px-4 py-3 text-sm font-semibold transition-all active:scale-[.98] ${
+          activeSection === id
+            ? 'border-white/30 bg-white/[0.16] text-white'
+            : 'border-transparent text-[#E4E4E7] hover:border-white/15 hover:bg-white/[0.08] hover:text-white'
+        }`}
+      >
+        <span>{label}</span>
+        <ArrowUpRight className="h-4 w-4 text-[#B8ADFF]" />
+      </a>
+    ));
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-[100] px-3 sm:top-5 sm:px-6">
       <style>{glassStyles}</style>
       <div className="relative mx-auto max-w-7xl">
         {/* Mobile bar */}
-        <GlassSurface className="pointer-events-auto flex items-center justify-between rounded-full p-2 md:hidden">
+        <GlassSurface
+          onMouseMove={trackGlint}
+          className="pointer-events-auto flex items-center justify-between rounded-full p-2 md:hidden"
+        >
           <a
             href="#services"
             onClick={() => handleNavigation('services')}
@@ -239,7 +303,7 @@ export default function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.05] text-white transition hover:bg-white/[0.12]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.05] text-white transition hover:bg-white/[0.12] active:scale-90"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -247,12 +311,15 @@ export default function Navbar() {
 
         {/* Desktop: logo LEFT, pill CENTRE, navbar fixed */}
         <div className="pointer-events-none hidden items-center md:grid md:grid-cols-[1fr_auto_1fr]">
-          <GlassSurface className="pointer-events-auto flex h-[52px] w-[52px] items-center justify-center justify-self-start rounded-full p-1.5">
+          <GlassSurface
+            onMouseMove={trackGlint}
+            className="pointer-events-auto flex h-[52px] w-[52px] items-center justify-center justify-self-start rounded-full p-1.5 hover:scale-105"
+          >
             <a
               href="#services"
               onClick={() => handleNavigation('services')}
               aria-label={`${portfolioData.personal.name} home`}
-              className="flex h-full w-full items-center justify-center overflow-hidden rounded-full transition hover:scale-105"
+              className="flex h-full w-full items-center justify-center overflow-hidden rounded-full"
             >
               <img src={logoUrl} alt="" className="h-full w-full object-contain" />
             </a>
@@ -261,9 +328,22 @@ export default function Navbar() {
           <GlassSurface
             as="nav"
             aria-label="Main navigation"
+            onMouseMove={trackGlint}
+            onMouseLeave={() => moveIndicator(activeSection)}
             className="pointer-events-auto flex w-fit items-center gap-1 justify-self-center rounded-full p-1.5"
           >
-            {renderLinks()}
+            <span ref={navRef} className="relative flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="glass-indicator"
+                style={{
+                  width: indicator.w,
+                  opacity: indicator.show ? 1 : 0,
+                  transform: `translateX(${indicator.x}px)`,
+                }}
+              />
+              {renderDesktopLinks()}
+            </span>
           </GlassSurface>
 
           <span aria-hidden="true" />
@@ -278,11 +358,11 @@ export default function Navbar() {
             radius={28}
             className="liquid-menu pointer-events-auto absolute inset-x-0 top-[calc(100%+0.65rem)] mx-auto flex max-w-[calc(100vw-1.5rem)] flex-col gap-1.5 rounded-[1.75rem] p-3 md:hidden"
           >
-            {renderLinks(true)}
+            {renderMobileLinks()}
             <a
               href={portfolioData.personal.resumeUrl}
               download
-              className="mt-1 flex items-center justify-center gap-2 rounded-full bg-[#F4F4F5] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-white"
+              className="mt-1 flex items-center justify-center gap-2 rounded-full bg-[#F4F4F5] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-white active:scale-[.98]"
             >
               <FileDown className="h-4 w-4" />
               <span>Download CV</span>
