@@ -87,8 +87,8 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
     typeof CSS !== 'undefined' && CSS.supports('backdrop-filter', 'url(#x)');
   const backdrop =
     supportsRefraction && mapUrl
-      ? `url(#${filterId}) blur(0.5px) saturate(195%) brightness(1.14) contrast(1.06)`
-      : 'blur(14px) saturate(195%) brightness(1.14)';
+      ? `url(#${filterId}) blur(0px) saturate(165%) brightness(1.04) contrast(1.03)`
+      : 'blur(10px) saturate(165%) brightness(1.04)';
 
   return (
     <>
@@ -133,14 +133,14 @@ const glassStyles = `
   --mx:50%;--my:50%;
   position:relative;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 42%,rgba(139,124,246,.12) 78%,rgba(255,255,255,.08));
-  border:1px solid rgba(255,255,255,.34);
+    linear-gradient(135deg,rgba(255,255,255,.07),rgba(10,10,14,.18) 45%,rgba(139,124,246,.05) 80%,rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.22);
   box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.75),
+    inset 0 1.5px 0 rgba(255,255,255,.55),
     inset 0 -1.5px 0 rgba(255,255,255,.22),
-    inset 2px 0 0 rgba(255,255,255,.28),
-    inset -2px 0 0 rgba(255,255,255,.28),
-    inset 0 0 26px rgba(255,255,255,.12),
+    inset 1.5px 0 0 rgba(255,255,255,.18),
+    inset -1.5px 0 0 rgba(255,255,255,.18),
+    inset 0 0 18px rgba(255,255,255,.05),
     inset 0 -14px 22px rgba(139,124,246,.18),
     0 16px 44px rgba(0,0,0,.45);
   isolation:isolate;
@@ -148,11 +148,11 @@ const glassStyles = `
 }
 .liquid-glass:hover{
   box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.9),
+    inset 0 1.5px 0 rgba(255,255,255,.7),
     inset 0 -1.5px 0 rgba(255,255,255,.3),
     inset 2px 0 0 rgba(255,255,255,.38),
     inset -2px 0 0 rgba(255,255,255,.38),
-    inset 0 0 34px rgba(255,255,255,.18),
+    inset 0 0 22px rgba(255,255,255,.08),
     inset 0 -14px 22px rgba(139,124,246,.24),
     0 20px 52px rgba(0,0,0,.5);
 }
@@ -160,26 +160,25 @@ const glassStyles = `
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(160px 80px at var(--mx) var(--my),rgba(255,255,255,.42),rgba(255,255,255,0) 65%),
-    radial-gradient(130% 95% at 50% -35%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),
-    linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 45%),
-    linear-gradient(0deg,rgba(139,124,246,.14),rgba(139,124,246,0) 40%);
-  opacity:.8;transition:opacity .3s ease;
+    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.16),rgba(255,255,255,0) 65%),
+    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.18),rgba(255,255,255,0) 50%),
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%);
+  opacity:.65;transition:opacity .3s ease;
 }
 .liquid-glass:hover::before{opacity:1}
 .liquid-glass::after{
   content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:0;
-  border-top:1px solid rgba(255,255,255,.55);
-  box-shadow:inset 0 -12px 20px rgba(139,124,246,.20), inset 0 10px 16px rgba(255,255,255,.14);
+  border-top:1px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 -12px 20px rgba(139,124,246,.20), inset 0 8px 12px rgba(255,255,255,.06);
 }
 .liquid-glass > *{position:relative;z-index:1}
 .glass-indicator{
   position:absolute;top:1px;bottom:1px;left:0;z-index:0;border-radius:999px;pointer-events:none;
   background:
-    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.55),rgba(255,255,255,.14) 55%,rgba(139,124,246,.20));
-  border:1px solid rgba(255,255,255,.5);
+    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.28),rgba(255,255,255,.07) 55%,rgba(139,124,246,.14));
+  border:1px solid rgba(255,255,255,.34);
   box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.85),
+    inset 0 1.5px 0 rgba(255,255,255,.6),
     inset 0 -8px 14px rgba(139,124,246,.30),
     inset 2px 0 0 rgba(255,255,255,.35),
     inset -2px 0 0 rgba(255,255,255,.35),
