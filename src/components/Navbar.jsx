@@ -30,8 +30,8 @@ function makeDisplacementMap(width, height) {
       const fx = Math.exp(-ex / bevel) * (x < w / 2 ? -1 : 1);
       const fy = Math.exp(-ey / bevel) * (y < h / 2 ? -1 : 1);
       const i = (y * w + x) * 4;
-      img.data[i] = 128 + 120 * fx;     // R = x displacement
-      img.data[i + 1] = 128 + 120 * fy; // G = y displacement
+      img.data[i] = 128 + 120 * fx;
+      img.data[i + 1] = 128 + 120 * fy;
       img.data[i + 2] = 128;
       img.data[i + 3] = 255;
     }
@@ -121,23 +121,18 @@ const glassStyles = `
   box-shadow:inset 0 0 18px rgba(255,255,255,.10);
 }
 .liquid-glass > *{position:relative;z-index:1}
-.liquid-glass:active{transform:scale(.985)}
 @keyframes liquid-menu-in{
   from{opacity:0;transform:translateY(-10px) scale(.96)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 .liquid-menu{animation:liquid-menu-in .32s cubic-bezier(.22,1.4,.36,1)}
-@media (prefers-reduced-motion: reduce){
-  .liquid-menu{animation:none}
-  .liquid-glass:active{transform:none}
-}
+@media (prefers-reduced-motion: reduce){.liquid-menu{animation:none}}
 `;
 
 /* --------------------------------- Navbar --------------------------------- */
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('services');
-  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const sections = navigation
@@ -155,18 +150,6 @@ export default function Navbar() {
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setHidden(y > 140 && y > lastY + 4 && !mobileOpen);
-      if (y < lastY - 4 || y <= 140) setHidden(false);
-      lastY = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [mobileOpen]);
 
   const handleNavigation = (sectionId) => {
     setActiveSection(sectionId);
@@ -197,14 +180,10 @@ export default function Navbar() {
     });
 
   return (
-    <header
-      className={`pointer-events-none fixed inset-x-0 top-3 z-[100] px-3 transition-transform duration-500 sm:top-5 sm:px-6 ${
-        hidden ? '-translate-y-[140%]' : 'translate-y-0'
-      }`}
-    >
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-[100] px-3 sm:top-5 sm:px-6">
       <style>{glassStyles}</style>
       <div className="relative mx-auto max-w-7xl">
-        {/* Mobile bar */}
+        {/* Mobile bar: logo left, burger right */}
         <GlassSurface className="pointer-events-auto flex items-center justify-between rounded-full p-2 md:hidden">
           <a
             href="#services"
@@ -230,23 +209,29 @@ export default function Navbar() {
           </button>
         </GlassSurface>
 
-        {/* Desktop pill */}
-        <GlassSurface
-          as="nav"
-          aria-label="Main navigation"
-          className="pointer-events-auto mx-auto hidden w-fit items-center gap-1 rounded-full p-1.5 md:flex"
-        >
-          <a
-            href="#services"
-            onClick={() => handleNavigation('services')}
-            aria-label={`${portfolioData.personal.name} home`}
-            className="mr-1 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/[0.06] p-1 transition hover:scale-105"
+        {/* Desktop: logo glass circle LEFT, links pill CENTRE */}
+        <div className="pointer-events-none hidden items-center md:grid md:grid-cols-[1fr_auto_1fr]">
+          <GlassSurface className="pointer-events-auto flex h-[52px] w-[52px] items-center justify-center justify-self-start rounded-full p-1.5">
+            <a
+              href="#services"
+              onClick={() => handleNavigation('services')}
+              aria-label={`${portfolioData.personal.name} home`}
+              className="flex h-full w-full items-center justify-center overflow-hidden rounded-full transition hover:scale-105"
+            >
+              <img src={logoUrl} alt="" className="h-full w-full object-contain" />
+            </a>
+          </GlassSurface>
+
+          <GlassSurface
+            as="nav"
+            aria-label="Main navigation"
+            className="pointer-events-auto flex w-fit items-center gap-1 justify-self-center rounded-full p-1.5"
           >
-            <img src={logoUrl} alt="" className="h-full w-full object-contain" />
-          </a>
-          <span aria-hidden="true" className="mr-1 h-6 w-px bg-white/20" />
-          {renderLinks()}
-        </GlassSurface>
+            {renderLinks()}
+          </GlassSurface>
+
+          <span aria-hidden="true" />
+        </div>
 
         {/* Mobile menu */}
         {mobileOpen && (
