@@ -198,7 +198,11 @@ const glassStyles = `
   from{opacity:0;transform:translateY(-10px) scale(.96)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
-.liquid-menu{animation:liquid-menu-in .32s cubic-bezier(.22,1.4,.36,1)}
+.liquid-menu{
+  animation:liquid-menu-in .32s cubic-bezier(.22,1.4,.36,1);
+  background:linear-gradient(160deg,rgba(24,22,40,.88),rgba(10,10,16,.92)) !important;
+}
+.liquid-menu a{text-shadow:0 1px 6px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion: reduce){
   .liquid-menu{animation:none}
   .glass-indicator,.nav-link,.liquid-glass{transition:none}
@@ -283,8 +287,8 @@ export default function Navbar() {
         aria-current={activeSection === id ? 'page' : undefined}
         className={`flex items-center justify-between rounded-full border px-4 py-3 text-sm font-semibold transition-all active:scale-[.98] ${
           activeSection === id
-            ? 'border-white/30 bg-white/[0.16] text-white'
-            : 'border-transparent text-[#E4E4E7] hover:border-white/15 hover:bg-white/[0.08] hover:text-white'
+            ? 'border-[#8B7CF6]/60 bg-[#8B7CF6]/25 text-white'
+            : 'border-white/20 bg-white/[0.09] text-white hover:border-white/35 hover:bg-white/[0.16]'
         }`}
       >
         <span>{label}</span>
