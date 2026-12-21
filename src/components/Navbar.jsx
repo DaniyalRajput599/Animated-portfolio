@@ -133,10 +133,10 @@ const glassStyles = `
   --mx:50%;--my:50%;
   position:relative;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.035),rgba(8,8,12,.30) 45%,rgba(8,8,12,.22) 80%,rgba(255,255,255,.015));
-  border:1px solid rgba(255,255,255,.16);
+    linear-gradient(135deg,rgba(255,255,255,.08),rgba(12,12,18,.52) 45%,rgba(12,12,18,.44) 80%,rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.26);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 1.5px 0 rgba(255,255,255,.55),
     inset 0 -1px 0 rgba(255,255,255,.10),
     inset 1px 0 0 rgba(255,255,255,.08),
     inset -1px 0 0 rgba(255,255,255,.08),
@@ -156,8 +156,8 @@ const glassStyles = `
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.07),rgba(255,255,255,0) 65%),
-    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),
+    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.12),rgba(255,255,255,0) 65%),
+    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),
     linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 38%);
   opacity:.5;transition:opacity .3s ease;
 }
@@ -190,6 +190,14 @@ const glassStyles = `
   color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,.45);
   white-space:nowrap;
 }
+.hire-me{
+  background:linear-gradient(135deg,#8B7CF6,#6d5df0);
+  color:#fff;font-weight:700;letter-spacing:.02em;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -8px 14px rgba(0,0,0,.22), 0 10px 26px rgba(139,124,246,.42);
+  transition:transform .3s cubic-bezier(.22,1.4,.36,1), box-shadow .3s ease, filter .3s ease;
+}
+.hire-me:hover{transform:translateY(-1px) scale(1.04);filter:brightness(1.1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 -8px 14px rgba(0,0,0,.22), 0 14px 34px rgba(139,124,246,.55)}
+.hire-me:active{transform:scale(.95)}
 @keyframes liquid-menu-in{
   from{opacity:0;transform:translateY(-10px) scale(.96)}
   to{opacity:1;transform:translateY(0) scale(1)}
@@ -358,7 +366,19 @@ export default function Navbar() {
             </span>
           </GlassSurface>
 
-          <span aria-hidden="true" />
+          <GlassSurface
+            onMouseMove={trackGlint}
+            className="pointer-events-auto flex items-center justify-self-end rounded-full p-1.5"
+          >
+            <a
+              href="#connect"
+              onClick={() => handleNavigation('connect')}
+              className="hire-me flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm"
+            >
+              Hire Me
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </GlassSurface>
         </div>
 
         {/* Mobile menu */}
@@ -371,6 +391,14 @@ export default function Navbar() {
             className="liquid-menu pointer-events-auto absolute inset-x-0 top-[calc(100%+0.65rem)] mx-auto flex max-w-[calc(100vw-1.5rem)] flex-col gap-1.5 rounded-[1.75rem] p-3 md:hidden"
           >
             {renderMobileLinks()}
+            <a
+              href="#connect"
+              onClick={() => handleNavigation('connect')}
+              className="hire-me mt-1 flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm"
+            >
+              Hire Me
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
             <a
               href={portfolioData.personal.resumeUrl}
               download
