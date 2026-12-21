@@ -31,7 +31,7 @@ function makeDisplacementMap(width, height, radius) {
   canvas.height = h;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(w, h);
-  const bevel = Math.min(20, h * 0.45);
+  const bevel = Math.min(14, h * 0.34);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const depth = -roundedRectSDF(x + 0.5, y + 0.5, w, h, r);
@@ -87,8 +87,8 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
     typeof CSS !== 'undefined' && CSS.supports('backdrop-filter', 'url(#x)');
   const backdrop =
     supportsRefraction && mapUrl
-      ? `url(#${filterId}) blur(0px) saturate(165%) brightness(1.04) contrast(1.03)`
-      : 'blur(10px) saturate(165%) brightness(1.04)';
+      ? `url(#${filterId}) blur(0px) saturate(140%) brightness(1.01) contrast(1.02)`
+      : 'blur(4px) saturate(140%) brightness(1.01)';
 
   return (
     <>
@@ -99,15 +99,15 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
               <feImage href={mapUrl} x="0" y="0" width={size.w} height={size.h}
                 preserveAspectRatio="none" result="map" />
             )}
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="86"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="44"
               xChannelSelector="R" yChannelSelector="G" result="dispR" />
             <feColorMatrix in="dispR" type="matrix"
               values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="70"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="38"
               xChannelSelector="R" yChannelSelector="G" result="dispG" />
             <feColorMatrix in="dispG" type="matrix"
               values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="54"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="32"
               xChannelSelector="R" yChannelSelector="G" result="dispB" />
             <feColorMatrix in="dispB" type="matrix"
               values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
@@ -133,56 +133,52 @@ const glassStyles = `
   --mx:50%;--my:50%;
   position:relative;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.07),rgba(10,10,14,.18) 45%,rgba(139,124,246,.05) 80%,rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.22);
+    linear-gradient(135deg,rgba(255,255,255,.035),rgba(8,8,12,.30) 45%,rgba(8,8,12,.22) 80%,rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.16);
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.55),
-    inset 0 -1.5px 0 rgba(255,255,255,.22),
-    inset 1.5px 0 0 rgba(255,255,255,.18),
-    inset -1.5px 0 0 rgba(255,255,255,.18),
-    inset 0 0 18px rgba(255,255,255,.05),
-    inset 0 -14px 22px rgba(139,124,246,.18),
-    0 16px 44px rgba(0,0,0,.45);
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    inset 1px 0 0 rgba(255,255,255,.08),
+    inset -1px 0 0 rgba(255,255,255,.08),
+    0 14px 36px rgba(0,0,0,.38);
   isolation:isolate;
   transition:transform .35s cubic-bezier(.22,1.4,.36,1), box-shadow .35s ease;
 }
 .liquid-glass:hover{
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.7),
-    inset 0 -1.5px 0 rgba(255,255,255,.3),
-    inset 2px 0 0 rgba(255,255,255,.38),
-    inset -2px 0 0 rgba(255,255,255,.38),
-    inset 0 0 22px rgba(255,255,255,.08),
-    inset 0 -14px 22px rgba(139,124,246,.24),
-    0 20px 52px rgba(0,0,0,.5);
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(255,255,255,.14),
+    inset 1px 0 0 rgba(255,255,255,.14),
+    inset -1px 0 0 rgba(255,255,255,.14),
+    0 18px 44px rgba(0,0,0,.44);
 }
 .liquid-glass:active{transform:scale(.97,.93)}
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.16),rgba(255,255,255,0) 65%),
-    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.18),rgba(255,255,255,0) 50%),
-    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%);
-  opacity:.65;transition:opacity .3s ease;
+    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.07),rgba(255,255,255,0) 65%),
+    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),
+    linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 38%);
+  opacity:.5;transition:opacity .3s ease;
 }
 .liquid-glass:hover::before{opacity:1}
 .liquid-glass::after{
   content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:0;
-  border-top:1px solid rgba(255,255,255,.38);
-  box-shadow:inset 0 -12px 20px rgba(139,124,246,.20), inset 0 8px 12px rgba(255,255,255,.06);
+  border-top:1px solid rgba(255,255,255,.20);
+  box-shadow:inset 0 -10px 18px rgba(0,0,0,.16), inset 0 8px 12px rgba(255,255,255,.025);
 }
 .liquid-glass > *{position:relative;z-index:1}
 .glass-indicator{
   position:absolute;top:1px;bottom:1px;left:0;z-index:0;border-radius:999px;pointer-events:none;
   background:
-    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.28),rgba(255,255,255,.07) 55%,rgba(139,124,246,.14));
-  border:1px solid rgba(255,255,255,.34);
+    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.20);
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.6),
-    inset 0 -8px 14px rgba(139,124,246,.30),
-    inset 2px 0 0 rgba(255,255,255,.35),
-    inset -2px 0 0 rgba(255,255,255,.35),
-    0 8px 22px rgba(0,0,0,.32);
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -8px 14px rgba(0,0,0,.14),
+    inset 1px 0 0 rgba(255,255,255,.14),
+    inset -1px 0 0 rgba(255,255,255,.14),
+    0 6px 18px rgba(0,0,0,.26);
   transition:transform .55s cubic-bezier(.22,1.5,.36,1), width .55s cubic-bezier(.22,1.5,.36,1), opacity .25s ease;
 }
 .nav-link{transition:color .25s ease, transform .3s cubic-bezier(.22,1.4,.36,1)}
@@ -190,15 +186,9 @@ const glassStyles = `
 .nav-link:active{transform:scale(.94)}
 .nav-name{
   font-family:Georgia,'Times New Roman',serif;
-  font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;
-  background:linear-gradient(92deg,#ffffff 20%,#d9d2ff 55%,#8B7CF6 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 1px 6px rgba(139,124,246,.35));
+  font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;
+  color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,.45);
   white-space:nowrap;
-}
-.nav-name small{
-  display:block;font-family:inherit;font-size:8.5px;font-weight:600;
-  letter-spacing:.34em;color:#B8ADFF;-webkit-text-fill-color:#B8ADFF;margin-top:2px;
 }
 @keyframes liquid-menu-in{
   from{opacity:0;transform:translateY(-10px) scale(.96)}
@@ -305,19 +295,18 @@ export default function Navbar() {
         {/* Mobile bar */}
         <GlassSurface
           onMouseMove={trackGlint}
-          className="pointer-events-auto flex items-center justify-between rounded-full p-2 md:hidden"
+          className="pointer-events-auto flex items-center justify-between rounded-full p-1.5 md:hidden"
         >
           <a
             href="#services"
             onClick={() => handleNavigation('services')}
-            className="flex min-w-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-3"
+            className="flex min-w-0 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.06]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.06]">
               <img src={logoUrl} alt={`${portfolioData.personal.name} logo`} className="h-full w-full object-contain" />
             </span>
             <span className="nav-name truncate">
               {portfolioData.personal.firstName} {portfolioData.personal.lastName}
-              <small>Full Stack Developer</small>
             </span>
           </a>
           <button
@@ -326,7 +315,7 @@ export default function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.05] text-white transition hover:bg-white/[0.12] active:scale-90"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.05] text-white transition hover:bg-white/[0.12] active:scale-90"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
