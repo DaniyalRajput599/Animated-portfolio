@@ -188,6 +188,18 @@ const glassStyles = `
 .nav-link{transition:color .25s ease, transform .3s cubic-bezier(.22,1.4,.36,1)}
 .nav-link:hover{transform:translateY(-1px) scale(1.05)}
 .nav-link:active{transform:scale(.94)}
+.nav-name{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.1;
+  background:linear-gradient(92deg,#ffffff 20%,#d9d2ff 55%,#8B7CF6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 6px rgba(139,124,246,.35));
+  white-space:nowrap;
+}
+.nav-name small{
+  display:block;font-family:inherit;font-size:8.5px;font-weight:600;
+  letter-spacing:.34em;color:#B8ADFF;-webkit-text-fill-color:#B8ADFF;margin-top:2px;
+}
 @keyframes liquid-menu-in{
   from{opacity:0;transform:translateY(-10px) scale(.96)}
   to{opacity:1;transform:translateY(0) scale(1)}
@@ -303,8 +315,9 @@ export default function Navbar() {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/[0.06]">
               <img src={logoUrl} alt={`${portfolioData.personal.name} logo`} className="h-full w-full object-contain" />
             </span>
-            <span className="truncate text-sm font-bold tracking-wide text-white">
+            <span className="nav-name truncate">
               {portfolioData.personal.firstName} {portfolioData.personal.lastName}
+              <small>Full Stack Developer</small>
             </span>
           </a>
           <button
