@@ -44,7 +44,7 @@ function makeDisplacementMap(width, height, radius) {
         nx = gx / len;
         ny = gy / len;
         mag = Math.cos((depth / bevel) * (Math.PI / 2));
-        mag = Math.pow(mag, 1.6);
+        mag = Math.pow(mag, 1.25);
       }
       const i = (y * w + x) * 4;
       img.data[i] = 128 + 127 * mag * nx;
@@ -87,8 +87,8 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
     typeof CSS !== 'undefined' && CSS.supports('backdrop-filter', 'url(#x)');
   const backdrop =
     supportsRefraction && mapUrl
-      ? `url(#${filterId}) blur(0px) saturate(140%) brightness(1.01) contrast(1.02)`
-      : 'blur(4px) saturate(140%) brightness(1.01)';
+      ? `url(#${filterId}) blur(0px) saturate(190%) brightness(1.08) contrast(1.05)`
+      : 'blur(0px) saturate(190%) brightness(1.08) contrast(1.05)';
 
   return (
     <>
@@ -99,15 +99,15 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
               <feImage href={mapUrl} x="0" y="0" width={size.w} height={size.h}
                 preserveAspectRatio="none" result="map" />
             )}
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="44"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="84"
               xChannelSelector="R" yChannelSelector="G" result="dispR" />
             <feColorMatrix in="dispR" type="matrix"
               values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="38"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="70"
               xChannelSelector="R" yChannelSelector="G" result="dispG" />
             <feColorMatrix in="dispG" type="matrix"
               values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="32"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="56"
               xChannelSelector="R" yChannelSelector="G" result="dispB" />
             <feColorMatrix in="dispB" type="matrix"
               values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
@@ -133,14 +133,14 @@ const glassStyles = `
   --mx:50%;--my:50%;
   position:relative;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.08),rgba(12,12,18,.52) 45%,rgba(12,12,18,.44) 80%,rgba(255,255,255,.04));
-  border:1px solid rgba(255,255,255,.26);
+    linear-gradient(135deg,rgba(255,255,255,.13),rgba(18,16,34,.42) 42%,rgba(139,124,246,.16) 78%,rgba(255,255,255,.07));
+  border:1px solid rgba(255,255,255,.38);
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.55),
+    inset 0 2px 0 rgba(255,255,255,.8),
     inset 0 -1px 0 rgba(255,255,255,.10),
-    inset 1px 0 0 rgba(255,255,255,.08),
-    inset -1px 0 0 rgba(255,255,255,.08),
-    0 14px 36px rgba(0,0,0,.38);
+    inset 2px 0 0 rgba(255,255,255,.30),
+    inset -2px 0 0 rgba(255,255,255,.30),
+    inset 0 -16px 24px rgba(139,124,246,.28), inset 0 0 24px rgba(255,255,255,.08), 0 16px 42px rgba(0,0,0,.45);
   isolation:isolate;
   transition:transform .35s cubic-bezier(.22,1.4,.36,1), box-shadow .35s ease;
 }
@@ -156,10 +156,10 @@ const glassStyles = `
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.12),rgba(255,255,255,0) 65%),
-    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),
+    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.30),rgba(255,255,255,0) 65%),
+    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.30),rgba(255,255,255,0) 50%),
     linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 38%);
-  opacity:.5;transition:opacity .3s ease;
+  opacity:.85;transition:opacity .3s ease;
 }
 .liquid-glass:hover::before{opacity:1}
 .liquid-glass::after{
@@ -171,8 +171,8 @@ const glassStyles = `
 .glass-indicator{
   position:absolute;top:1px;bottom:1px;left:0;z-index:0;border-radius:999px;pointer-events:none;
   background:
-    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.01));
-  border:1px solid rgba(255,255,255,.20);
+    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.42),rgba(255,255,255,.12) 55%,rgba(139,124,246,.26));
+  border:1px solid rgba(255,255,255,.45);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.42),
     inset 0 -8px 14px rgba(0,0,0,.14),
@@ -193,7 +193,7 @@ const glassStyles = `
 .hire-me{
   background:linear-gradient(135deg,#8B7CF6,#6d5df0);
   color:#fff;font-weight:700;letter-spacing:.02em;
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -8px 14px rgba(0,0,0,.22), 0 10px 26px rgba(139,124,246,.42);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8), inset 0 -8px 14px rgba(0,0,0,.22), 0 10px 26px rgba(139,124,246,.42);
   transition:transform .3s cubic-bezier(.22,1.4,.36,1), box-shadow .3s ease, filter .3s ease;
 }
 .hire-me:hover{transform:translateY(-1px) scale(1.04);filter:brightness(1.1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 -8px 14px rgba(0,0,0,.22), 0 14px 34px rgba(139,124,246,.55)}
