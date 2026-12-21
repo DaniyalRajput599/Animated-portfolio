@@ -11,7 +11,7 @@ const navigation = [
   { id: 'connect', label: 'Contact' }
 ];
 
-/* ----- Liquid glass: SDF bevel displacement map (preview technique) ----- */
+/* ----- Liquid glass: SDF bevel displacement map (real refraction) ----- */
 let glassId = 0;
 
 function roundedRectSDF(x, y, w, h, r) {
@@ -31,7 +31,7 @@ function makeDisplacementMap(width, height, radius) {
   canvas.height = h;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(w, h);
-  const bevel = Math.min(18, h * 0.42);
+  const bevel = Math.min(20, h * 0.45);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const depth = -roundedRectSDF(x + 0.5, y + 0.5, w, h, r);
@@ -44,7 +44,7 @@ function makeDisplacementMap(width, height, radius) {
         nx = gx / len;
         ny = gy / len;
         mag = Math.cos((depth / bevel) * (Math.PI / 2));
-        mag = mag * mag;
+        mag = Math.pow(mag, 1.6);
       }
       const i = (y * w + x) * 4;
       img.data[i] = 128 + 127 * mag * nx;
@@ -87,8 +87,8 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
     typeof CSS !== 'undefined' && CSS.supports('backdrop-filter', 'url(#x)');
   const backdrop =
     supportsRefraction && mapUrl
-      ? `url(#${filterId}) blur(0.6px) saturate(185%) brightness(1.12) contrast(1.05)`
-      : 'blur(14px) saturate(185%) brightness(1.12)';
+      ? `url(#${filterId}) blur(0.5px) saturate(195%) brightness(1.14) contrast(1.06)`
+      : 'blur(14px) saturate(195%) brightness(1.14)';
 
   return (
     <>
@@ -99,15 +99,15 @@ function GlassSurface({ as: Tag = 'div', radius = 999, className = '', children,
               <feImage href={mapUrl} x="0" y="0" width={size.w} height={size.h}
                 preserveAspectRatio="none" result="map" />
             )}
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="72"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="86"
               xChannelSelector="R" yChannelSelector="G" result="dispR" />
             <feColorMatrix in="dispR" type="matrix"
               values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="60"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="70"
               xChannelSelector="R" yChannelSelector="G" result="dispG" />
             <feColorMatrix in="dispG" type="matrix"
               values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="48"
+            <feDisplacementMap in="SourceGraphic" in2="map" scale="54"
               xChannelSelector="R" yChannelSelector="G" result="dispB" />
             <feColorMatrix in="dispB" type="matrix"
               values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
@@ -132,51 +132,62 @@ const glassStyles = `
 .liquid-glass{
   --mx:50%;--my:50%;
   position:relative;
-  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(139,124,246,.10));
-  border:1px solid rgba(255,255,255,.28);
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 42%,rgba(139,124,246,.12) 78%,rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.34);
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.65),
-    inset 0 -1px 0 rgba(255,255,255,.18),
-    inset 1.5px 0 0 rgba(255,255,255,.22),
-    inset -1.5px 0 0 rgba(255,255,255,.22),
-    inset 0 0 22px rgba(255,255,255,.10),
-    0 14px 40px rgba(0,0,0,.42);
+    inset 0 2px 0 rgba(255,255,255,.75),
+    inset 0 -1.5px 0 rgba(255,255,255,.22),
+    inset 2px 0 0 rgba(255,255,255,.28),
+    inset -2px 0 0 rgba(255,255,255,.28),
+    inset 0 0 26px rgba(255,255,255,.12),
+    inset 0 -14px 22px rgba(139,124,246,.18),
+    0 16px 44px rgba(0,0,0,.45);
   isolation:isolate;
   transition:transform .35s cubic-bezier(.22,1.4,.36,1), box-shadow .35s ease;
 }
 .liquid-glass:hover{
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.8),
-    inset 0 -1px 0 rgba(255,255,255,.25),
-    inset 1.5px 0 0 rgba(255,255,255,.3),
-    inset -1.5px 0 0 rgba(255,255,255,.3),
-    inset 0 0 28px rgba(255,255,255,.16),
-    0 18px 48px rgba(0,0,0,.46);
+    inset 0 2px 0 rgba(255,255,255,.9),
+    inset 0 -1.5px 0 rgba(255,255,255,.3),
+    inset 2px 0 0 rgba(255,255,255,.38),
+    inset -2px 0 0 rgba(255,255,255,.38),
+    inset 0 0 34px rgba(255,255,255,.18),
+    inset 0 -14px 22px rgba(139,124,246,.24),
+    0 20px 52px rgba(0,0,0,.5);
 }
 .liquid-glass:active{transform:scale(.97,.93)}
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(140px 70px at var(--mx) var(--my),rgba(255,255,255,.34),rgba(255,255,255,0) 65%),
-    radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.34),rgba(255,255,255,0) 55%),
-    linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%);
-  opacity:.75;transition:opacity .3s ease;
+    radial-gradient(160px 80px at var(--mx) var(--my),rgba(255,255,255,.42),rgba(255,255,255,0) 65%),
+    radial-gradient(130% 95% at 50% -35%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 45%),
+    linear-gradient(0deg,rgba(139,124,246,.14),rgba(139,124,246,0) 40%);
+  opacity:.8;transition:opacity .3s ease;
 }
 .liquid-glass:hover::before{opacity:1}
 .liquid-glass::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-  box-shadow:inset 0 -10px 18px rgba(139,124,246,.16), inset 0 8px 14px rgba(255,255,255,.10);
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:0;
+  border-top:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 -12px 20px rgba(139,124,246,.20), inset 0 10px 16px rgba(255,255,255,.14);
 }
 .liquid-glass > *{position:relative;z-index:1}
 .glass-indicator{
-  position:absolute;top:6px;bottom:6px;left:0;z-index:0;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
-  border:1px solid rgba(255,255,255,.38);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -6px 12px rgba(139,124,246,.22), 0 6px 18px rgba(0,0,0,.28);
-  transition:transform .5s cubic-bezier(.22,1.45,.36,1), width .5s cubic-bezier(.22,1.45,.36,1), opacity .25s ease;
+  position:absolute;top:1px;bottom:1px;left:0;z-index:0;border-radius:999px;pointer-events:none;
+  background:
+    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.55),rgba(255,255,255,.14) 55%,rgba(139,124,246,.20));
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.85),
+    inset 0 -8px 14px rgba(139,124,246,.30),
+    inset 2px 0 0 rgba(255,255,255,.35),
+    inset -2px 0 0 rgba(255,255,255,.35),
+    0 8px 22px rgba(0,0,0,.32);
+  transition:transform .55s cubic-bezier(.22,1.5,.36,1), width .55s cubic-bezier(.22,1.5,.36,1), opacity .25s ease;
 }
 .nav-link{transition:color .25s ease, transform .3s cubic-bezier(.22,1.4,.36,1)}
-.nav-link:hover{transform:translateY(-1px) scale(1.04)}
+.nav-link:hover{transform:translateY(-1px) scale(1.05)}
 .nav-link:active{transform:scale(.94)}
 @keyframes liquid-menu-in{
   from{opacity:0;transform:translateY(-10px) scale(.96)}
@@ -250,7 +261,7 @@ export default function Navbar() {
         onMouseEnter={() => moveIndicator(id)}
         onFocus={() => moveIndicator(id)}
         aria-current={activeSection === id ? 'page' : undefined}
-        className={`nav-link rounded-full px-4 py-2.5 text-sm font-semibold ${
+        className={`nav-link rounded-full px-6 py-3 text-sm font-semibold ${
           activeSection === id ? 'text-white' : 'text-[#E4E4E7] hover:text-white'
         }`}
       >
@@ -313,7 +324,7 @@ export default function Navbar() {
         <div className="pointer-events-none hidden items-center md:grid md:grid-cols-[1fr_auto_1fr]">
           <GlassSurface
             onMouseMove={trackGlint}
-            className="pointer-events-auto flex h-[52px] w-[52px] items-center justify-center justify-self-start rounded-full p-1.5 hover:scale-105"
+            className="pointer-events-auto flex h-[56px] w-[56px] items-center justify-center justify-self-start rounded-full p-1.5 hover:scale-105"
           >
             <a
               href="#services"
@@ -330,7 +341,7 @@ export default function Navbar() {
             aria-label="Main navigation"
             onMouseMove={trackGlint}
             onMouseLeave={() => moveIndicator(activeSection)}
-            className="pointer-events-auto flex w-fit items-center gap-1 justify-self-center rounded-full p-1.5"
+            className="pointer-events-auto flex w-fit items-center gap-1 justify-self-center rounded-full p-2"
           >
             <span ref={navRef} className="relative flex items-center gap-1">
               <span
