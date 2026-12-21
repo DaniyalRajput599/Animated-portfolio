@@ -133,13 +133,13 @@ const glassStyles = `
   --mx:50%;--my:50%;
   position:relative;
   background:
-    linear-gradient(135deg,rgba(255,255,255,.13),rgba(18,16,34,.42) 42%,rgba(139,124,246,.16) 78%,rgba(255,255,255,.07));
-  border:1px solid rgba(255,255,255,.38);
+    linear-gradient(135deg,rgba(255,255,255,.06),rgba(14,13,26,.26) 45%,rgba(139,124,246,.08) 80%,rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.45);
   box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.8),
+    inset 0 2px 0 rgba(255,255,255,.95), inset 0 3px 6px rgba(255,255,255,.35),
     inset 0 -1px 0 rgba(255,255,255,.10),
-    inset 2px 0 0 rgba(255,255,255,.30),
-    inset -2px 0 0 rgba(255,255,255,.30),
+    inset 2px 0 0 rgba(255,255,255,.5),
+    inset -2px 0 0 rgba(255,255,255,.5),
     inset 0 -16px 24px rgba(139,124,246,.28), inset 0 0 24px rgba(255,255,255,.08), 0 16px 42px rgba(0,0,0,.45);
   isolation:isolate;
   transition:transform .35s cubic-bezier(.22,1.4,.36,1), box-shadow .35s ease;
@@ -156,22 +156,22 @@ const glassStyles = `
 .liquid-glass::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   background:
-    radial-gradient(150px 70px at var(--mx) var(--my),rgba(255,255,255,.30),rgba(255,255,255,0) 65%),
-    radial-gradient(130% 80% at 50% -45%,rgba(255,255,255,.30),rgba(255,255,255,0) 50%),
+    radial-gradient(90px 42px at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 70%),
+    radial-gradient(90% 55% at 50% -30%,rgba(255,255,255,.38),rgba(255,255,255,0) 55%),
     linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 38%);
   opacity:.85;transition:opacity .3s ease;
 }
 .liquid-glass:hover::before{opacity:1}
 .liquid-glass::after{
   content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:0;
-  border-top:1px solid rgba(255,255,255,.20);
+  border-top:1.5px solid rgba(255,255,255,.75);
   box-shadow:inset 0 -10px 18px rgba(0,0,0,.16), inset 0 8px 12px rgba(255,255,255,.025);
 }
 .liquid-glass > *{position:relative;z-index:1}
 .glass-indicator{
   position:absolute;top:1px;bottom:1px;left:0;z-index:0;border-radius:999px;pointer-events:none;
   background:
-    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.42),rgba(255,255,255,.12) 55%,rgba(139,124,246,.26));
+    radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.60),rgba(255,255,255,.14) 55%,rgba(139,124,246,.26));
   border:1px solid rgba(255,255,255,.45);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.42),
@@ -193,7 +193,7 @@ const glassStyles = `
 .hire-me{
   background:linear-gradient(135deg,#8B7CF6,#6d5df0);
   color:#fff;font-weight:700;letter-spacing:.02em;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.8), inset 0 -8px 14px rgba(0,0,0,.22), 0 10px 26px rgba(139,124,246,.42);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 3px 6px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.22), 0 10px 26px rgba(139,124,246,.42);
   transition:transform .3s cubic-bezier(.22,1.4,.36,1), box-shadow .3s ease, filter .3s ease;
 }
 .hire-me:hover{transform:translateY(-1px) scale(1.04);filter:brightness(1.1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 -8px 14px rgba(0,0,0,.22), 0 14px 34px rgba(139,124,246,.55)}
