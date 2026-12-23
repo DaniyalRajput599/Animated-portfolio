@@ -106,19 +106,4 @@ Use the [deployment guide](./DEPLOYMENT.md) when the portfolio is ready to go li
 
 The [documentation index](./docs/README.md) links guides for the [technologies](./docs/technologies.md), [integrations](./docs/integrations.md), [design strategy](./docs/design-strategy.md), [architecture](./docs/architecture.md), [content and assets](./docs/content-and-assets.md), [animations and accessibility](./docs/animations-and-accessibility.md), [contact API](./docs/contact-api.md), and [development and testing](./docs/development-and-testing.md). Repository-specific coding-agent rules are in [AGENTS.md](./AGENTS.md).
 
-hello si lo lo lo friends it's the commitment on github 
-terms and condittions and now you love me love me not 
-hey brohow are you how can i help you today is the day where you mmeets the wind for about to action and night watch
-any one want to build this type of portfolio then dm me for link 
-hi daniyal it's the day of you make the streak from one to another .
-now it's the turn to make the portfoliolo looks like to more intractive and beautfiyll
-hey baby ready to start for new animation and changings in portfolio
-how are you guys and where are you from i am from bhakkar and improve my skills and make theme more beautifuul and incridable 
-today we start to add new section in our portfolio .
-the changes after the more research and anylsisi i am add the fully my potential and replecant .
-hey it's the day of commit and add  more real things in portfolio how are you and how gonna it's going 
-hey it's 20 december to add more changes in the portfolio how are you guys 
-this the day two of converting my ideas into reality 
-in this day we change our hero section from start to end 
-hey bro how are you 
-hey buddy it's the changes of mine 
+hi how are you today we change our hero section and preloder so ladies and gental man dil tham ke bethiya 
