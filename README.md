@@ -110,3 +110,4 @@ hi how are you today we change our hero section and preloder so ladies and genta
 hey boss there is the lot of held and grteenray 
 hi there is day of the streak did not break on github
 hello guys how can i help you it's the my portfolio and very fantastic 
+it's the commit to change the overall difficly 
