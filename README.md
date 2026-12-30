@@ -115,11 +115,4 @@ there is a lot of time to add and make this
 hey how are you here today we make project section in intant way
 hey how are you how gonna today go and how you will take this personalay 
 hwy how the day the day of jackal and it's the eternity and boy and domms day 
-hwy thwre is a lot of the day where aliveness wind the meet and off course yyou
-there is the wind to alive the nautre
-heyh how are youu where is this the boy add today final reesult and touchup
-here is todya we start the project with abdul rasheed 
-hey bro how can i help you and how's the going work 
-hey mam today we build the career atuto taker buid and tool for the company
-here is th day today we strt the company
-how are you guys
+hey how are you here today we start the contributions 
