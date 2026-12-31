@@ -106,15 +106,4 @@ Use the [deployment guide](./DEPLOYMENT.md) when the portfolio is ready to go li
 
 The [documentation index](./docs/README.md) links guides for the [technologies](./docs/technologies.md), [integrations](./docs/integrations.md), [design strategy](./docs/design-strategy.md), [architecture](./docs/architecture.md), [content and assets](./docs/content-and-assets.md), [animations and accessibility](./docs/animations-and-accessibility.md), [contact API](./docs/contact-api.md), and [development and testing](./docs/development-and-testing.md). Repository-specific coding-agent rules are in [AGENTS.md](./AGENTS.md).
 
-hi how are you today we change our hero section and preloder so ladies and gental man dil tham ke bethiya 
-hey boss there is the lot of held and grteenray 
-hi there is day of the streak did not break on github
-hello guys how can i help you it's the my portfolio and very fantastic 
-it's the commit to change the overall difficly 
-there is a lot of time to add and make this
-hey how are you here today we make project section in intant way
-hey how are you how gonna today go and how you will take this personalay 
-hwy how the day the day of jackal and it's the eternity and boy and domms day 
-hey how are you here today we start the contributions 
-nice to meet you and add 
-i added the new feature in my portfolio 
+now add the commit's after the long time we built our 
