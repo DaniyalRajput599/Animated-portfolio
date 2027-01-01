@@ -107,3 +107,4 @@ Use the [deployment guide](./DEPLOYMENT.md) when the portfolio is ready to go li
 The [documentation index](./docs/README.md) links guides for the [technologies](./docs/technologies.md), [integrations](./docs/integrations.md), [design strategy](./docs/design-strategy.md), [architecture](./docs/architecture.md), [content and assets](./docs/content-and-assets.md), [animations and accessibility](./docs/animations-and-accessibility.md), [contact API](./docs/contact-api.md), and [development and testing](./docs/development-and-testing.md). Repository-specific coding-agent rules are in [AGENTS.md](./AGENTS.md).
 
 now add the commit's after the long time we built our 
+hey how are you guys today we change the page where the artic and limitation 
